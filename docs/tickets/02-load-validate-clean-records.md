@@ -21,7 +21,6 @@ Write the first part of the Python program. It reads the CSV safely, rejects bad
 
 1. Create the files:
    ```
-   mkdir src
    New-Item src\config.py, src\loader.py, src\main.py -ItemType File
    ```
 2. **`config.py`** holds named constants (capital letters):
@@ -62,7 +61,7 @@ Write the first part of the Python program. It reads the CSV safely, rejects bad
 | Check | Command | Expected |
 |---|---|---|
 | Normal run | `python src\main.py` | `Loaded 24 valid records. Skipped 0.` and a table of 24 rows, High first |
-| Bad records | `python src\main.py data\bad_records_test.csv` | Each broken row listed with its reason, no red error text |
+| Bad records | `python src\main.py tests\fixtures\bad_records_test.csv` | Each broken row listed with its reason, no red error text |
 | Missing file | `python src\main.py data\no_such_file.csv` | Friendly "file not found" message |
 | Missing column | See below | Friendly message about the missing column |
 | Clean text | Temporarily print one messy row's `clean_text`, then remove the print | Lowercase, single spaces, no punctuation |
@@ -71,7 +70,7 @@ Write the first part of the Python program. It reads the CSV safely, rejects bad
 
 Missing-column test:
 ```
-(Get-Content data\complaints.csv) -replace "customer_name","name" | Set-Content data\temp_bad_header.csv
-python src\main.py data\temp_bad_header.csv
-Remove-Item data\temp_bad_header.csv
+(Get-Content data\raw\complaints.csv) -replace "customer_name","name" | Set-Content tests\fixtures\temp_bad_header.csv
+python src\main.py tests\fixtures\temp_bad_header.csv
+Remove-Item tests\fixtures\temp_bad_header.csv
 ```

@@ -7,28 +7,27 @@ PRD links: AI Tasks 1–6, "How ChatGPT output enters Python", Validation, Accep
 
 ## Purpose
 
-Get ChatGPT's independent classification and urgency for every complaint, plus its analysis of recurring concerns, customer expectations, improvement areas and recommendations. Save everything unedited, check it against the source complaints, and turn the classification into `ai/chatgpt_results.csv` for Python. Suggested replies and JSON come in Ticket 6.
+Get ChatGPT's independent classification and urgency for every complaint, plus its analysis of recurring concerns, customer expectations, improvement areas and recommendations. Save everything unedited, check it against the source complaints, and turn the classification into `ai/outputs/chatgpt_results.csv` for Python. Suggested replies and JSON come in Ticket 6.
 
 ## Files
 
 | Action | File | Job |
 |---|---|---|
-| Create | `ai/prompts.md` | Every prompt used, word for word, with the date |
-| Create | `ai/batch1_input.txt`, `batch2_input.txt`, `batch3_input.txt` | Complaints sent to ChatGPT (ID and text only) |
-| Create | `ai/batch1_raw.txt`, `batch2_raw.txt`, `batch3_raw.txt` | ChatGPT's classification replies, unedited |
-| Create | `ai/analysis_raw.txt` | ChatGPT's analysis reply, unedited |
-| Create | `ai/validation_log.md` | Your checks against the source complaints |
-| Create | `ai/chatgpt_results.csv` | ChatGPT's category and urgency as CSV |
+| Create | `ai/prompts/prompts.md` | Every prompt used, word for word, with the date |
+| Create | `ai/prompts/batch1_input.txt`, `batch2_input.txt`, `batch3_input.txt` | Complaints sent to ChatGPT (ID and text only) |
+| Create | `ai/outputs/batch1_raw.txt`, `batch2_raw.txt`, `batch3_raw.txt` | ChatGPT's classification replies, unedited |
+| Create | `ai/outputs/analysis_raw.txt` | ChatGPT's analysis reply, unedited |
+| Create | `ai/outputs/validation_log.md` | Your checks against the source complaints |
+| Create | `ai/outputs/chatgpt_results.csv` | ChatGPT's category and urgency as CSV |
 
 ## Steps
 
 1. Create the input files. They contain **only** the ID and the complaint text: no category, no priority, no name and nothing from Python.
    ```
-   mkdir ai
-   Import-Csv data\complaints.csv | Select-Object -First 8 | ForEach-Object { "$($_.customer_id): $($_.complaint_text)" } | Set-Content ai\batch1_input.txt
-   Import-Csv data\complaints.csv | Select-Object -Skip 8 -First 8 | ForEach-Object { "$($_.customer_id): $($_.complaint_text)" } | Set-Content ai\batch2_input.txt
-   Import-Csv data\complaints.csv | Select-Object -Skip 16 | ForEach-Object { "$($_.customer_id): $($_.complaint_text)" } | Set-Content ai\batch3_input.txt
-   New-Item ai\prompts.md, ai\batch1_raw.txt, ai\batch2_raw.txt, ai\batch3_raw.txt, ai\analysis_raw.txt, ai\validation_log.md, ai\chatgpt_results.csv -ItemType File
+   Import-Csv data\raw\complaints.csv | Select-Object -First 8 | ForEach-Object { "$($_.customer_id): $($_.complaint_text)" } | Set-Content ai\prompts\batch1_input.txt
+   Import-Csv data\raw\complaints.csv | Select-Object -Skip 8 -First 8 | ForEach-Object { "$($_.customer_id): $($_.complaint_text)" } | Set-Content ai\prompts\batch2_input.txt
+   Import-Csv data\raw\complaints.csv | Select-Object -Skip 16 | ForEach-Object { "$($_.customer_id): $($_.complaint_text)" } | Set-Content ai\prompts\batch3_input.txt
+   New-Item ai\prompts\prompts.md, ai\outputs\batch1_raw.txt, ai\outputs\batch2_raw.txt, ai\outputs\batch3_raw.txt, ai\outputs\analysis_raw.txt, ai\outputs\validation_log.md, ai\outputs\chatgpt_results.csv -ItemType File
    ```
 2. Save these two prompts in `prompts.md` with today's date.
 
@@ -70,13 +69,13 @@ Get ChatGPT's independent classification and urgency for every complaint, plus i
 
 | Check | Command | Expected |
 |---|---|---|
-| Input lines | `(Get-Content ai\batch1_input.txt).Count` (and batches 2 and 3) | `8`, `8`, `8` |
-| Inputs contain only ID and text | `Get-Content ai\batch*_input.txt \| Where-Object { $_ -notmatch '^C\d{3}: ' }` | Nothing printed |
+| Input lines | `(Get-Content ai\prompts\batch1_input.txt).Count` (and batches 2 and 3) | `8`, `8`, `8` |
+| Inputs contain only ID and text | `Get-Content ai\prompts\batch*_input.txt \| Where-Object { $_ -notmatch '^C\d{3}: ' }` | Nothing printed |
 | No labels leaked | Open an input file and look | No category, priority or name |
-| Results line count | `(Get-Content ai\chatgpt_results.csv).Count` | `25` |
-| Four columns | `Get-Content ai\chatgpt_results.csv \| Where-Object { ($_ -split ",").Count -ne 4 }` | Nothing printed |
-| No duplicate IDs | `Import-Csv ai\chatgpt_results.csv \| Group-Object customer_id \| Where-Object Count -gt 1` | Nothing printed |
-| Allowed values | `Import-Csv ai\chatgpt_results.csv \| Where-Object { $_.ai_category -notin @('Payment Issue','Delivery Delay','Product Defect','Customer Service','Account Problem') -or $_.ai_urgency -notin @('High','Moderate','Low') }` | Nothing printed |
-| Every ID present | `Compare-Object (Import-Csv data\complaints.csv).customer_id (Import-Csv ai\chatgpt_results.csv).customer_id` | Nothing printed |
+| Results line count | `(Get-Content ai\outputs\chatgpt_results.csv).Count` | `25` |
+| Four columns | `Get-Content ai\outputs\chatgpt_results.csv \| Where-Object { ($_ -split ",").Count -ne 4 }` | Nothing printed |
+| No duplicate IDs | `Import-Csv ai\outputs\chatgpt_results.csv \| Group-Object customer_id \| Where-Object Count -gt 1` | Nothing printed |
+| Allowed values | `Import-Csv ai\outputs\chatgpt_results.csv \| Where-Object { $_.ai_category -notin @('Payment Issue','Delivery Delay','Product Defect','Customer Service','Account Problem') -or $_.ai_urgency -notin @('High','Moderate','Low') }` | Nothing printed |
+| Every ID present | `Compare-Object (Import-Csv data\raw\complaints.csv).customer_id (Import-Csv ai\outputs\chatgpt_results.csv).customer_id` | Nothing printed |
 | Log complete | Count rows in the log's classification table | 24 rows, each with a verdict |
-| Raw files unedited | `git log --oneline -- ai\batch1_raw.txt` | Only the "raw responses" commit |
+| Raw files unedited | `git log --oneline -- ai\outputs\batch1_raw.txt` | Only the "raw responses" commit |

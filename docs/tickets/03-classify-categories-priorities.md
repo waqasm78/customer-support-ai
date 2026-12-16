@@ -77,8 +77,8 @@ customer_id,customer_name,query_category,complaint_priority,complaint_text
 C901,Test One,Payment Issue,Low,I want a refund for my delivery please
 C902,Test Two,Payment Issue,Low,Hello I have a question about something else entirely
 C903,Test Three,Payment Issue,High,URGENT I was charged twice and need this fixed immediately
-"@ | Set-Content data\temp_classify_test.csv
-python src\main.py data\temp_classify_test.csv
-Remove-Item data\temp_classify_test.csv
+"@ | Set-Content tests\fixtures\temp_classify_test.csv
+python src\main.py tests\fixtures\temp_classify_test.csv
+Remove-Item tests\fixtures\temp_classify_test.csv
 ```
 If your keyword lists contain other words that appear in these sentences, change the test sentences, not the expected idea (one tie, one no-match, one clear High payment complaint).

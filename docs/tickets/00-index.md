@@ -25,6 +25,25 @@ Built from `docs/PRD.md` and `docs/IMPLEMENTATION_PLAN.md`. Do the tickets in or
 - Each ticket's tests are manual commands you run and tick. Automated `unittest` tests come in Ticket 9.
 - Don't change files owned by an earlier ticket unless the ticket says "Edit".
 
+## Where files go (project folder structure)
+
+| What | Folder |
+|---|---|
+| `complaints.csv` (the original data) | `data/raw/` |
+| Files the Python script creates (`python_results.csv`, `python_summary.txt`, `comparison.csv`) | `data/processed/` |
+| Test files (`bad_*_test.*`, temporary test files) | `tests/fixtures/` (new subfolder) |
+| Unit tests (`test_*.py`) | `tests/` |
+| Python code | `src/` |
+| Prompts and the batch input files sent to ChatGPT | `ai/prompts/` |
+| ChatGPT raw replies, `chatgpt_results.csv`, `ai_analysis.json`, `validation_log.md` | `ai/outputs/` |
+| PRD, plan, data notes, classification rules, workflow, test log, final checklist | `docs/` |
+| These tickets | `docs/tickets/` |
+| Comparison notes, critical issues, action plan, management report | `reports/` |
+| Evidence screenshots (optional) | `screenshots/` |
+| `README.md`, `.gitignore` | Project root |
+
+Rule of thumb: `data/raw` is never changed by the program, and `data/processed` is made by the program. Git ignores empty folders until they contain a file.
+
 ## Code layout
 
 | File | Created in | Job |
@@ -41,9 +60,9 @@ The PRD says to aim for about 200 lines per file and to split when needed. This 
 
 ## Optional command-line paths (always in this order)
 
-1. complaints CSV (default `data\complaints.csv`)
-2. ChatGPT results CSV (default `ai\chatgpt_results.csv`)
-3. AI JSON (default `ai\ai_analysis.json`)
+1. complaints CSV (default `data\raw\complaints.csv`)
+2. ChatGPT results CSV (default `ai\outputs\chatgpt_results.csv`)
+3. AI JSON (default `ai\outputs\ai_analysis.json`)
 
 ## Small changes from the PRD and plan
 

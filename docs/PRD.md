@@ -68,7 +68,7 @@ What is not in scope is listed under Out of Scope.
 
 ## Data Fields
 
-Each complaint is one row in `data/complaints.csv`. All five fields are required.
+Each complaint is one row in `data/raw/complaints.csv`. All five fields are required.
 
 | Field | Type in Python | Rule | Example |
 |---|---|---|---|
@@ -86,7 +86,7 @@ Fields Python adds while working (not stored in the CSV unless saved as output):
 - `python_category` (string): category chosen by the keyword rules.
 - `python_priority` (string): High, Moderate or Low, chosen by the priority rules.
 
-ChatGPT results file, `ai/chatgpt_results.csv` (saved by hand, one row per complaint):
+ChatGPT results file, `ai/outputs/chatgpt_results.csv` (saved by hand, one row per complaint):
 
 | Field | Type in Python | Rule | Example |
 |---|---|---|---|
@@ -122,8 +122,8 @@ Python may also output **Needs Review** when no keyword matches or two categorie
 - Priority mix: roughly 8 High, 9 Moderate, 7 Low.
 - At least 4 complaints should be deliberately mixed or unclear (for example, a late delivery that also mentions rude support) so that Python and ChatGPT can disagree and there is something to explain.
 - At least 2 complaints should have messy spacing or capitals, to prove the cleaning step works.
-- A second small file, `data/bad_records_test.csv`, holds a few broken rows (missing field, invalid priority, duplicate ID) for testing error handling.
-- A third small file, `data/bad_ai_results_test.csv`, has a few broken ChatGPT rows (unknown ID, duplicate ID, invalid category, invalid urgency) and leaves out one complaint, for testing the comparison step.
+- A second small file, `tests/fixtures/bad_records_test.csv`, holds a few broken rows (missing field, invalid priority, duplicate ID) for testing error handling.
+- A third small file, `tests/fixtures/bad_ai_results_test.csv`, has a few broken ChatGPT rows (unknown ID, duplicate ID, invalid category, invalid urgency) and leaves out one complaint, for testing the comparison step.
 
 ## Processing Rules (Python)
 
@@ -138,10 +138,10 @@ Python may also output **Needs Review** when no keyword matches or two categorie
 9. **Count.** Count complaints per category, per priority and per category-priority pair.
 10. **Summary.** Print and save: total records loaded, records skipped, counts per category and priority, most common category, number of urgent complaints.
 11. **Structure.** Use at least six functions with one job each (for example load, validate, clean, classify, count, summarise). Use `if`/`elif`/`else` conditions and `for` loops. Use arithmetic, comparison, logical (`and`, `or`, `not`) and membership (`in`) operators. Handle errors with `try/except` for at least `FileNotFoundError`, `ValueError` and `KeyError`.
-12. **Load ChatGPT results.** Read `ai/chatgpt_results.csv` the same way as the complaints file. Trim spaces and match category and urgency without caring about capital letters.
+12. **Load ChatGPT results.** Read `ai/outputs/chatgpt_results.csv` the same way as the complaints file. Trim spaces and match category and urgency without caring about capital letters.
 13. **Validate ChatGPT rows.** Report and skip any row with an unknown ID, a duplicate ID, an invalid category or an invalid urgency. List every complaint that has no ChatGPT row as "Missing AI result". Don't crash.
 14. **Match.** Look up each complaint's ChatGPT row by Customer ID (a dictionary keyed by ID).
-15. **Compare.** Save `outputs/comparison.csv` and print the number of mismatches and the agreement percentage for each pair.
+15. **Compare.** Save `data/processed/comparison.csv` and print the number of mismatches and the agreement percentage for each pair.
 
 ## AI Tasks (ChatGPT Free)
 
@@ -166,22 +166,22 @@ Prompt rules:
 Python never talks to ChatGPT. The only link is a CSV file that you copy over by hand.
 
 1. For tasks 1 and 2, ask ChatGPT for a plain table with exactly these columns: `customer_id`, `ai_category`, `ai_urgency`, `ai_reason`. Tell it to use the exact category names and the words High, Moderate and Low, and to avoid commas in the reason.
-2. Save each raw response unchanged in `ai/` (for example `ai/batch1_raw.txt`).
-3. Check the answers against the source complaints and write the result in `ai/validation_log.md`.
-4. Copy the rows into `ai/chatgpt_results.csv` (header line once, then one row per complaint).
+2. Save each raw response unchanged in `ai/` (for example `ai/outputs/batch1_raw.txt`).
+3. Check the answers against the source complaints and write the result in `ai/outputs/validation_log.md`.
+4. Copy the rows into `ai/outputs/chatgpt_results.csv` (header line once, then one row per complaint).
 5. Keep ChatGPT's answers as it gave them, even when you think they are wrong. Only fix format problems, such as spelling of a category name or extra spaces, and note each fix in the log. Wrong answers are marked Corrected or Rejected in the log, not silently changed, so the comparison shows what the AI really did.
-6. Tasks 3 to 7 (recurring concerns, expectations, improvement areas, recommendations, replies) are saved as text and also as JSON in `ai/ai_analysis.json`. Python checks the JSON structure and IDs. They go into the report and the action plan.
+6. Tasks 3 to 7 (recurring concerns, expectations, improvement areas, recommendations, replies) are saved as text and also as JSON in `ai/outputs/ai_analysis.json`. Python checks the JSON structure and IDs. They go into the report and the action plan.
 
 ## Workflow
 
 1. Create the 24 complaints in `complaints.csv`.
 2. Run the Python script: load, validate, clean, classify, count, summarise.
-3. Save the Python results to `outputs/python_results.csv` and `outputs/python_summary.txt`.
+3. Save the Python results to `data/processed/python_results.csv` and `data/processed/python_summary.txt`.
 4. Paste complaints into ChatGPT (without labels) and run the AI tasks, asking for the fixed table for tasks 1 and 2.
 5. Save the raw ChatGPT answers in `ai/`.
-6. Check the answers against the source complaints and record the result in `ai/validation_log.md`.
-7. Copy ChatGPT's category and urgency rows into `ai/chatgpt_results.csv` (format fixes only).
-8. Run the Python comparison step: it loads both files, matches by Customer ID, reports problems, saves `outputs/comparison.csv` and prints the agreement percentages.
+6. Check the answers against the source complaints and record the result in `ai/outputs/validation_log.md`.
+7. Copy ChatGPT's category and urgency rows into `ai/outputs/chatgpt_results.csv` (format fixes only).
+8. Run the Python comparison step: it loads both files, matches by Customer ID, reports problems, saves `data/processed/comparison.csv` and prints the agreement percentages.
 9. Explain every difference in `reports/comparison_notes.md`.
 10. Pick three critical issues.
 11. Write the action plan and the management report.
@@ -190,26 +190,35 @@ Python never talks to ChatGPT. The only link is a CSV file that you copy over by
 Suggested folders:
 
 ```
-data/        complaints.csv, bad_records_test.csv, bad_ai_results_test.csv,
-             bad_ai_json_test.json, bad_ai_json_syntax_test.json, data_notes.md
-src/         main.py, config.py, loader.py, classifier.py, stats.py,
-             ai_json.py, comparison.py
-tests/       test_loader.py, test_classifier.py, test_stats.py,
-             test_comparison.py, test_ai_json.py
-outputs/     python_results.csv, python_summary.txt, comparison.csv
-ai/          prompts.md, raw responses, chatgpt_results.csv,
-             ai_analysis.json, validation_log.md
-reports/     comparison_notes.md, critical_issues.md, action_plan.md,
-             management_report.md
-docs/        PRD.md, IMPLEMENTATION_PLAN.md, classification_rules.md,
-             workflow.md, test_log.md, final_checklist.md
-tickets/     00-index.md and tickets 01 to 09
-README.md
+customer-support-ai/
+  data/
+    raw/         complaints.csv
+    processed/   python_results.csv, python_summary.txt, comparison.csv
+  src/           main.py, config.py, loader.py, classifier.py, stats.py,
+                 ai_json.py, comparison.py
+  tests/         test_loader.py, test_classifier.py, test_stats.py,
+                 test_comparison.py, test_ai_json.py
+    fixtures/    bad_records_test.csv, bad_ai_results_test.csv,
+                 bad_ai_json_test.json, bad_ai_json_syntax_test.json
+  ai/
+    prompts/     prompts.md, batch1_input.txt, batch2_input.txt, batch3_input.txt
+    outputs/     batch1_raw.txt, batch2_raw.txt, batch3_raw.txt, analysis_raw.txt,
+                 replies_raw.txt, analysis_json_raw.txt, chatgpt_results.csv,
+                 ai_analysis.json, validation_log.md
+  docs/          PRD.md, IMPLEMENTATION_PLAN.md, data_notes.md,
+                 classification_rules.md, workflow.md, test_log.md,
+                 final_checklist.md
+    tickets/     00-index.md and tickets 01 to 09
+  reports/       comparison_notes.md, critical_issues.md, action_plan.md,
+                 management_report.md
+  screenshots/   evidence screenshots (optional)
+  README.md
+  .gitignore
 ```
 
 ## Comparison and Critical Issues
 
-**Comparison.** Python builds this from `complaints.csv` and `ai/chatgpt_results.csv` and saves it as `outputs/comparison.csv`: one row per complaint with Customer ID, assigned category, Python category, ChatGPT category, Python matches assigned (yes/no), ChatGPT matches assigned (yes/no), Python matches ChatGPT (yes/no), assigned priority, Python priority, ChatGPT urgency, and whether ChatGPT urgency matches the assigned priority and the Python priority (yes/no). It also reports the agreement percentage for each pair. The written reasons for mismatches go in `reports/comparison_notes.md`.
+**Comparison.** Python builds this from `complaints.csv` and `ai/outputs/chatgpt_results.csv` and saves it as `data/processed/comparison.csv`: one row per complaint with Customer ID, assigned category, Python category, ChatGPT category, Python matches assigned (yes/no), ChatGPT matches assigned (yes/no), Python matches ChatGPT (yes/no), assigned priority, Python priority, ChatGPT urgency, and whether ChatGPT urgency matches the assigned priority and the Python priority (yes/no). It also reports the agreement percentage for each pair. The written reasons for mismatches go in `reports/comparison_notes.md`.
 
 **Explaining differences.** Each mismatch gets one short reason. Likely reasons:
 
@@ -241,7 +250,7 @@ README.md
 - Counts that ChatGPT gives match Python's counts. If they don't, Python's count is used.
 - Suggested replies don't promise things the business didn't offer (such as a refund amount or date).
 
-Mark each item **Verified**, **Corrected** (and note the fix) or **Rejected** in `ai/validation_log.md`.
+Mark each item **Verified**, **Corrected** (and note the fix) or **Rejected** in `ai/outputs/validation_log.md`.
 
 ## Privacy and Safety
 
@@ -284,9 +293,9 @@ Mark each item **Verified**, **Corrected** (and note the fix) or **Rejected** in
 - **Keyword lists:** kept as named lists at the top of the script, one per category.
 - **Classification rule:** most keyword matches wins. A tie or no match gives Needs Review.
 - **Independence of the AI result:** ChatGPT classifies in a new chat and never sees the assigned category, the priority or Python's category.
-- **Handoff:** ChatGPT's table is saved by hand as `ai/chatgpt_results.csv`, in ChatGPT's original wording apart from format fixes.
+- **Handoff:** ChatGPT's table is saved by hand as `ai/outputs/chatgpt_results.csv`, in ChatGPT's original wording apart from format fixes.
 - **Source of truth for counts:** Python. If ChatGPT's counts differ, Python's are used.
-- **Outputs:** `outputs/python_results.csv`, `outputs/python_summary.txt`, `outputs/comparison.csv`, plus the Markdown files in `reports/` and `ai/`.
+- **Outputs:** `data/processed/python_results.csv`, `data/processed/python_summary.txt`, `data/processed/comparison.csv`, plus the Markdown files in `reports/` and `ai/`.
 - **No application code in this PRD.** Code is written later, after the data and README.
 
 ## Acceptance Criteria
@@ -325,14 +334,14 @@ Mark each item **Verified**, **Corrected** (and note the fix) or **Rejected** in
 **ChatGPT results file**
 
 23. For tasks 1 and 2, ChatGPT was asked for a table with exactly the columns `customer_id`, `ai_category`, `ai_urgency`, `ai_reason`, and each raw response is saved in `ai/`.
-24. `ai/chatgpt_results.csv` exists with that header and one row per complaint.
+24. `ai/outputs/chatgpt_results.csv` exists with that header and one row per complaint.
 25. Its values match the raw ChatGPT output. Only format fixes were made, and each one is noted in the validation log.
 26. Python loads the file and matches rows to complaints by Customer ID.
 27. Running with `bad_ai_results_test.csv` reports the unknown ID, duplicate ID, invalid category, invalid urgency and the missing complaint, without crashing.
 
 **Integration**
 
-28. Python generates `outputs/comparison.csv` with one row per record, showing assigned, Python and ChatGPT categories.
+28. Python generates `data/processed/comparison.csv` with one row per record, showing assigned, Python and ChatGPT categories.
 29. Python prints the agreement percentages, and they match a manual count of the table.
 30. Every mismatch has a written reason.
 31. Exactly three critical issues are named, each backed by Customer IDs.
@@ -373,10 +382,11 @@ Mark each item **Verified**, **Corrected** (and note the fix) or **Rejected** in
 ## Changes Made During Ticket Planning
 
 - Python also gives each complaint a rule-based `python_priority` (High, Moderate or Low), in addition to the urgent flag. The priority in the CSV stays the student's own label.
-- ChatGPT's tasks 3–7 are also saved as JSON (`ai/ai_analysis.json`) and checked by Python. Classification and urgency still use `ai/chatgpt_results.csv`.
+- ChatGPT's tasks 3–7 are also saved as JSON (`ai/outputs/ai_analysis.json`) and checked by Python. Classification and urgency still use `ai/outputs/chatgpt_results.csv`.
 - The Python code is split into several small files in `src/`.
+- Files are arranged in the project's own folder structure: `data/raw`, `data/processed`, `ai/prompts`, `ai/outputs`, `tests/fixtures` and `docs/tickets`.
 - Small `unittest` tests (standard library only) are added in `tests/`.
-- New files: `reports/critical_issues.md`, `docs/workflow.md`, `docs/final_checklist.md`, `docs/classification_rules.md`, `docs/test_log.md`, `data/data_notes.md`, `data/bad_ai_json_test.json`, `data/bad_ai_json_syntax_test.json`.
+- New files: `reports/critical_issues.md`, `docs/workflow.md`, `docs/final_checklist.md`, `docs/classification_rules.md`, `docs/test_log.md`, `docs/data_notes.md`, `tests/fixtures/bad_ai_json_test.json`, `tests/fixtures/bad_ai_json_syntax_test.json`.
 
 ## Further Notes
 

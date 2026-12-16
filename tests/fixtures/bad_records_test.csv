@@ -1,0 +1,7 @@
+customer_id,customer_name,query_category,complaint_priority,complaint_text
+C101,Test Valid,Payment Issue,Low,This is a valid test complaint about a payment problem.
+C102,,Delivery Delay,Moderate,The name field is empty in this test row for validation.
+C103,Test Priority,Product Defect,Urgent,The priority value is not one of the allowed values.
+C104,Test Category,Billing,Low,The category value is not one of the allowed categories.
+C101,Test Duplicate,Account Problem,Low,This row repeats the ID C101 used earlier in the file.
+C106,Test Short,Customer Service,Low,Too short

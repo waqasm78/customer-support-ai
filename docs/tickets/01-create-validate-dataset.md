@@ -13,16 +13,16 @@ Write 24 fictional customer complaints that you create yourself, plus a small br
 
 | Action | File |
 |---|---|
-| Create | `data/complaints.csv` |
-| Create | `data/bad_records_test.csv` |
-| Create | `data/data_notes.md` |
+| Create | `data/raw/complaints.csv` |
+| Create | `tests/fixtures/bad_records_test.csv` |
+| Create | `docs/data_notes.md` |
 
 ## Steps
 
-1. Create the folder and files:
+1. Create the files. Your project already has `data\raw`, `tests` and `docs`, so only `tests\fixtures` is new:
    ```
-   mkdir data
-   New-Item data\complaints.csv, data\bad_records_test.csv, data\data_notes.md -ItemType File
+   mkdir tests\fixtures
+   New-Item data\raw\complaints.csv, tests\fixtures\bad_records_test.csv, docs\data_notes.md -ItemType File
    ```
 2. In `complaints.csv`, make line 1 exactly:
    ```
@@ -74,16 +74,16 @@ Run each command. The "expected" column says what a pass looks like.
 
 | Check | Command | Expected |
 |---|---|---|
-| Line count | `(Get-Content data\complaints.csv).Count` | `25` |
-| Five columns on every line | `Get-Content data\complaints.csv \| Where-Object { ($_ -split ",").Count -ne 5 }` | Nothing printed |
-| Unique IDs | `Import-Csv data\complaints.csv \| Group-Object customer_id \| Where-Object Count -gt 1` | Nothing printed |
-| Category counts | `Import-Csv data\complaints.csv \| Group-Object query_category \| Select-Object Name, Count` | 5, 5, 5, 5, 4 |
-| Priority counts | `Import-Csv data\complaints.csv \| Group-Object complaint_priority \| Select-Object Name, Count` | 8 High, 9 Moderate, 7 Low |
-| Category and priority together | `Import-Csv data\complaints.csv \| Group-Object query_category, complaint_priority \| Select-Object Name, Count` | Matches your planning table |
-| Invalid category | `Import-Csv data\complaints.csv \| Where-Object { $_.query_category -notin @('Payment Issue','Delivery Delay','Product Defect','Customer Service','Account Problem') }` | Nothing printed |
-| Invalid priority | `Import-Csv data\complaints.csv \| Where-Object { $_.complaint_priority -notin @('High','Moderate','Low') }` | Nothing printed |
-| Text length | `Import-Csv data\complaints.csv \| Where-Object { $_.complaint_text.Length -lt 20 -or $_.complaint_text.Length -gt 400 }` | Nothing printed |
-| Name length | `Import-Csv data\complaints.csv \| Where-Object { $_.customer_name.Length -lt 2 -or $_.customer_name.Length -gt 50 }` | Nothing printed |
-| Messy spacing exists | `Select-String -Path data\complaints.csv -Pattern "  "` | At least 2 lines (or 2 rows with ALL CAPS words) |
+| Line count | `(Get-Content data\raw\complaints.csv).Count` | `25` |
+| Five columns on every line | `Get-Content data\raw\complaints.csv \| Where-Object { ($_ -split ",").Count -ne 5 }` | Nothing printed |
+| Unique IDs | `Import-Csv data\raw\complaints.csv \| Group-Object customer_id \| Where-Object Count -gt 1` | Nothing printed |
+| Category counts | `Import-Csv data\raw\complaints.csv \| Group-Object query_category \| Select-Object Name, Count` | 5, 5, 5, 5, 4 |
+| Priority counts | `Import-Csv data\raw\complaints.csv \| Group-Object complaint_priority \| Select-Object Name, Count` | 8 High, 9 Moderate, 7 Low |
+| Category and priority together | `Import-Csv data\raw\complaints.csv \| Group-Object query_category, complaint_priority \| Select-Object Name, Count` | Matches your planning table |
+| Invalid category | `Import-Csv data\raw\complaints.csv \| Where-Object { $_.query_category -notin @('Payment Issue','Delivery Delay','Product Defect','Customer Service','Account Problem') }` | Nothing printed |
+| Invalid priority | `Import-Csv data\raw\complaints.csv \| Where-Object { $_.complaint_priority -notin @('High','Moderate','Low') }` | Nothing printed |
+| Text length | `Import-Csv data\raw\complaints.csv \| Where-Object { $_.complaint_text.Length -lt 20 -or $_.complaint_text.Length -gt 400 }` | Nothing printed |
+| Name length | `Import-Csv data\raw\complaints.csv \| Where-Object { $_.customer_name.Length -lt 2 -or $_.customer_name.Length -gt 50 }` | Nothing printed |
+| Messy spacing exists | `Select-String -Path data\raw\complaints.csv -Pattern "  "` | At least 2 lines (or 2 rows with ALL CAPS words) |
 
 Also read the 24 complaints once and confirm none contains a real person's details.

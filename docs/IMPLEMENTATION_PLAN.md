@@ -2,7 +2,7 @@
 
 Based on the approved PRD (`docs/PRD.md`). For a beginner on Windows with VS Code, Python 3, ChatGPT Free, Git and GitHub. Nothing here needs paid tools, APIs, cloud hosting, a database or Python packages.
 
-> **Note:** The tickets in `tickets/` replace this plan where they differ. The main differences: the Python code is split into several files in `src/` (not one `main.py`); ChatGPT's analysis and replies are also saved as JSON (Ticket 6); Python also gives a rule-based priority (Ticket 3); `reports/critical_issues.md` is created in Ticket 7 and `reports/action_plan.md` in Ticket 8; and small `unittest` tests are added in Ticket 9. Follow the tickets, and use this plan for the overall picture.
+> **Note:** The tickets in `tickets/` replace this plan where they differ. The main differences: the Python code is split into several files in `src/` (not one `main.py`); ChatGPT's analysis and replies are also saved as JSON (Ticket 6); Python also gives a rule-based priority (Ticket 3); `reports/critical_issues.md` is created in Ticket 7 and `reports/action_plan.md` in Ticket 8; and small `unittest` tests are added in Ticket 9. Follow the tickets, and use this plan for the overall picture. File paths in this plan follow the project's folder structure (see `docs/tickets/00-index.md`, section "Where files go"). Skip any `mkdir` for a folder you already have.
 
 ## How to use this plan
 
@@ -88,7 +88,7 @@ Based on the approved PRD (`docs/PRD.md`). For a beginner on Windows with VS Cod
 ## Stage 2: Create the dataset (2–3 h)
 
 1. **Goal.** Write 24 fictional complaints and a small broken file for testing. *(PRD criteria 1–6.)*
-2. **Files/folders.** Folder `data`, with `data/complaints.csv` and `data/bad_records_test.csv`.
+2. **Files/folders.** Folder `data`, with `data/raw/complaints.csv` and `tests/fixtures/bad_records_test.csv`.
 3. **Content.**
    - `complaints.csv`: first line (header) exactly:
      ```
@@ -122,13 +122,13 @@ Based on the approved PRD (`docs/PRD.md`). For a beginner on Windows with VS Cod
 4. **Commands.**
    ```
    mkdir data
-   New-Item data\complaints.csv -ItemType File
-   New-Item data\bad_records_test.csv -ItemType File
+   New-Item data\raw\complaints.csv -ItemType File
+   New-Item tests\fixtures\bad_records_test.csv -ItemType File
    ```
    Fill the files in VS Code, then:
    ```
-   (Get-Content data\complaints.csv).Count
-   Get-Content data\complaints.csv | Where-Object { ($_ -split ",").Count -ne 5 }
+   (Get-Content data\raw\complaints.csv).Count
+   Get-Content data\raw\complaints.csv | Where-Object { ($_ -split ",").Count -ne 5 }
    git add .
    git commit -m "Add 24 fictional complaints and bad-record test file"
    git push
@@ -149,7 +149,7 @@ Based on the approved PRD (`docs/PRD.md`). For a beginner on Windows with VS Cod
    - **Top of file:** a comment saying what the script does, then named constants (names in capitals):
      - the allowed categories list and allowed priorities list (copy exactly from the PRD),
      - a dictionary for priority scores: High = 3, Moderate = 2, Low = 1,
-     - the default data file path. Build it from the script's own location using `pathlib` (so it works from any folder), pointing to `data/complaints.csv`.
+     - the default data file path. Build it from the script's own location using `pathlib` (so it works from any folder), pointing to `data/raw/complaints.csv`.
    - **Functions (one job each):**
      - `load_csv(path)`: opens the file with UTF-8 encoding, reads rows with `csv.DictReader` into a list of dictionaries. Uses `try/except FileNotFoundError` and prints a clear message (such as "Could not find file: ...") instead of crashing. Returns an empty list if the file is missing.
      - `validate_record(row, seen_ids)`: strips spaces, then checks all five fields are present and not empty, ID format (`C` followed by 3 digits), name length 2–50, category and priority in the allowed lists, text length 20–400, ID not already in `seen_ids`. Returns whether it's valid and, if not, a reason. Uses `try/except KeyError` for a missing column and `try/except ValueError` where text is converted to a number (for example the ID digits).
@@ -161,7 +161,7 @@ Based on the approved PRD (`docs/PRD.md`). For a beginner on Windows with VS Cod
    mkdir src
    New-Item src\main.py -ItemType File
    python src\main.py
-   python src\main.py data\bad_records_test.csv
+   python src\main.py tests\fixtures\bad_records_test.csv
    python src\main.py data\no_such_file.csv
    git add .
    git commit -m "Add CSV loading and validation with error handling"
@@ -204,7 +204,7 @@ Based on the approved PRD (`docs/PRD.md`). For a beginner on Windows with VS Cod
 ## Stage 5: Python script, part 3: classify, count, summarise, save (3 h)
 
 1. **Goal.** Classify each complaint by keywords, count results and write the output files. *(Criteria 12, 13, 16, 17.)*
-2. **Files/folders.** Edit `src/main.py`. The script creates the `outputs` folder itself, with `outputs/python_results.csv` and `outputs/python_summary.txt`.
+2. **Files/folders.** Edit `src/main.py`. The script creates the `outputs` folder itself, with `data/processed/python_results.csv` and `data/processed/python_summary.txt`.
 3. **Content to add:**
    - **Keyword lists** (a dictionary near the top: category name to list of words or phrases). Starter lists, which you will tune in Stage 6:
      - Payment Issue: charged, charge, payment, refund, billing, invoice, card, deducted, overcharged, transaction
@@ -216,12 +216,12 @@ Based on the approved PRD (`docs/PRD.md`). For a beginner on Windows with VS Cod
    - `is_urgent(record)`: true if priority is High or the text contains words like "urgent", "immediately", "charged twice", "fraud", "still waiting".
    - `count_by(records, field)`: returns a dictionary of counts. Use it for category, priority and (extra) category-priority pairs.
    - `build_summary(...)`: returns text with total loaded, skipped, counts per category and priority, most common category, urgent complaints, and the average words per complaint (a `float`, rounded to 1 decimal).
-   - `save_results(...)`: writes `outputs/python_results.csv` (columns: customer_id, customer_name, query_category, complaint_priority, python_category, urgent, word_count) with the `csv` module, and writes the summary text to `outputs/python_summary.txt`. It also prints the summary.
+   - `save_results(...)`: writes `data/processed/python_results.csv` (columns: customer_id, customer_name, query_category, complaint_priority, python_category, urgent, word_count) with the `csv` module, and writes the summary text to `data/processed/python_summary.txt`. It also prints the summary.
    - Use `if/elif/else`, `for` loops, and arithmetic, comparison, logical (`and`, `or`, `not`) and membership (`in`) operators naturally inside these functions. By now you should have at least six functions.
 4. **Commands.**
    ```
    python src\main.py
-   Get-Content outputs\python_summary.txt
+   Get-Content data\processed\python_summary.txt
    git add .
    git commit -m "Add keyword classification, counts and summary output"
    git push
@@ -265,11 +265,11 @@ Based on the approved PRD (`docs/PRD.md`). For a beginner on Windows with VS Cod
 
 1. **Goal.** Get ChatGPT's independent classification and analysis, and save everything unedited. *(Criteria 19–21, 23.)*
 2. **Files/folders.** Folder `ai`, with:
-   - `ai/prompts.md`
-   - `ai/batch1_input.txt`, `ai/batch2_input.txt`, `ai/batch3_input.txt`
-   - `ai/batch1_raw.txt`, `ai/batch2_raw.txt`, `ai/batch3_raw.txt`
-   - `ai/analysis_raw.txt`
-   - `ai/replies_raw.txt`
+   - `ai/prompts/prompts.md`
+   - `ai/prompts/batch1_input.txt`, `ai/prompts/batch2_input.txt`, `ai/prompts/batch3_input.txt`
+   - `ai/outputs/batch1_raw.txt`, `ai/outputs/batch2_raw.txt`, `ai/outputs/batch3_raw.txt`
+   - `ai/outputs/analysis_raw.txt`
+   - `ai/outputs/replies_raw.txt`
 3. **Content.**
    - Input files: one line per complaint in the form `C001: complaint text`. **Only the ID and the text.** No category, no priority, no name, and nothing from Python's results.
    - `prompts.md`: every prompt you used, word for word, with the date.
@@ -288,11 +288,11 @@ Based on the approved PRD (`docs/PRD.md`). For a beginner on Windows with VS Cod
 4. **Commands.**
    ```
    mkdir ai
-   Import-Csv data\complaints.csv | Select-Object -First 8 | ForEach-Object { "$($_.customer_id): $($_.complaint_text)" } | Set-Content ai\batch1_input.txt
-   Import-Csv data\complaints.csv | Select-Object -Skip 8 -First 8 | ForEach-Object { "$($_.customer_id): $($_.complaint_text)" } | Set-Content ai\batch2_input.txt
-   Import-Csv data\complaints.csv | Select-Object -Skip 16 | ForEach-Object { "$($_.customer_id): $($_.complaint_text)" } | Set-Content ai\batch3_input.txt
-   (Get-Content ai\batch1_input.txt).Count
-   New-Item ai\prompts.md, ai\batch1_raw.txt, ai\batch2_raw.txt, ai\batch3_raw.txt, ai\analysis_raw.txt, ai\replies_raw.txt -ItemType File
+   Import-Csv data\raw\complaints.csv | Select-Object -First 8 | ForEach-Object { "$($_.customer_id): $($_.complaint_text)" } | Set-Content ai\prompts\batch1_input.txt
+   Import-Csv data\raw\complaints.csv | Select-Object -Skip 8 -First 8 | ForEach-Object { "$($_.customer_id): $($_.complaint_text)" } | Set-Content ai\prompts\batch2_input.txt
+   Import-Csv data\raw\complaints.csv | Select-Object -Skip 16 | ForEach-Object { "$($_.customer_id): $($_.complaint_text)" } | Set-Content ai\prompts\batch3_input.txt
+   (Get-Content ai\prompts\batch1_input.txt).Count
+   New-Item ai\prompts\prompts.md, ai\outputs\batch1_raw.txt, ai\outputs\batch2_raw.txt, ai\outputs\batch3_raw.txt, ai\outputs\analysis_raw.txt, ai\outputs\replies_raw.txt -ItemType File
    ```
    Open each input file, copy it into ChatGPT with the prompt, and paste the reply into the matching raw file. Then:
    ```
@@ -308,7 +308,7 @@ Based on the approved PRD (`docs/PRD.md`). For a beginner on Windows with VS Cod
 ## Stage 8: Check the AI output and build the results CSV (2–3 h)
 
 1. **Goal.** Verify ChatGPT against the source complaints, then save its category and urgency answers as a CSV for Python. *(Criteria 22, 24, 25.)*
-2. **Files/folders.** `ai/validation_log.md` and `ai/chatgpt_results.csv`.
+2. **Files/folders.** `ai/outputs/validation_log.md` and `ai/outputs/chatgpt_results.csv`.
 3. **Content.**
    - `validation_log.md`, in three parts:
      1. **Classification table:** one row per complaint with Customer ID, ChatGPT category, ChatGPT urgency, verdict (**Verified**, **Corrected** or **Rejected**) and a note. Re-read the original complaint for each row. If ChatGPT looks wrong, write what you think is right in the note.
@@ -317,10 +317,10 @@ Based on the approved PRD (`docs/PRD.md`). For a beginner on Windows with VS Cod
    - `chatgpt_results.csv`: the header `customer_id,ai_category,ai_urgency,ai_reason` once, then 24 rows copied from the three code blocks. **Keep ChatGPT's answers as given, even when they are wrong.** Only fix format (a misspelled category name, extra spaces, a stray comma in the reason), and log each fix. A wrong answer gets "Corrected" in the log, not a silent change in the CSV. That way the comparison shows what the AI really did.
 4. **Commands.**
    ```
-   New-Item ai\validation_log.md, ai\chatgpt_results.csv -ItemType File
-   (Get-Content ai\chatgpt_results.csv).Count
-   Get-Content ai\chatgpt_results.csv | Where-Object { ($_ -split ",").Count -ne 4 }
-   Import-Csv ai\chatgpt_results.csv | Group-Object customer_id | Where-Object Count -gt 1
+   New-Item ai\outputs\validation_log.md, ai\outputs\chatgpt_results.csv -ItemType File
+   (Get-Content ai\outputs\chatgpt_results.csv).Count
+   Get-Content ai\outputs\chatgpt_results.csv | Where-Object { ($_ -split ",").Count -ne 4 }
+   Import-Csv ai\outputs\chatgpt_results.csv | Group-Object customer_id | Where-Object Count -gt 1
    git add .
    git commit -m "Add validation log and ChatGPT results CSV"
    git push
@@ -333,31 +333,31 @@ Based on the approved PRD (`docs/PRD.md`). For a beginner on Windows with VS Cod
 ## Stage 9: Python comparison step (3 h)
 
 1. **Goal.** Python loads the ChatGPT CSV, matches it to the complaints and builds the comparison. *(Criteria 26–29.)*
-2. **Files/folders.** Edit `src/main.py`. Create `data/bad_ai_results_test.csv`. The script writes `outputs/comparison.csv`.
+2. **Files/folders.** Edit `src/main.py`. Create `tests/fixtures/bad_ai_results_test.csv`. The script writes `data/processed/comparison.csv`.
 3. **Content to add to `main.py`:**
-   - `load_ai_results(path)`: reads `ai/chatgpt_results.csv` like the complaints file (with `FileNotFoundError` handling).
+   - `load_ai_results(path)`: reads `ai/outputs/chatgpt_results.csv` like the complaints file (with `FileNotFoundError` handling).
    - `validate_ai_row(row, valid_ids, seen_ids)`: trims spaces, compares category and urgency without caring about capitals, and rejects unknown IDs, duplicate IDs, invalid categories and invalid urgency, each with a reason.
    - `match_results(records, ai_rows)`: builds a dictionary keyed by Customer ID and looks up each complaint. A complaint with no AI row is reported as "Missing AI result".
    - `build_comparison_rows(...)`: one row per complaint with the PRD columns: customer_id, assigned category, Python category, ChatGPT category, Python matches assigned, ChatGPT matches assigned, Python matches ChatGPT, assigned priority, ChatGPT urgency, urgency matches (yes/no).
    - `agreement(rows, column)`: returns a percentage as a `float`.
-   - `save_comparison(rows)`: writes `outputs/comparison.csv`. Print the number of mismatches and the three agreement percentages.
+   - `save_comparison(rows)`: writes `data/processed/comparison.csv`. Print the number of mismatches and the three agreement percentages.
    - `main()` accepts an optional second path (after the complaints path) for the AI results file.
    - **Test file:** copy your real results file, then break the copy:
      ```
-     copy ai\chatgpt_results.csv data\bad_ai_results_test.csv
+     copy ai\outputs\chatgpt_results.csv tests\fixtures\bad_ai_results_test.csv
      ```
      Open the copy and: delete the row for `C024`, change one category to `Billing`, change one urgency to `Critical`, add a duplicate of one existing row, and add a row with ID `C999`.
 4. **Commands.**
    ```
-   python src\main.py data\complaints.csv ai\chatgpt_results.csv
-   python src\main.py data\complaints.csv data\bad_ai_results_test.csv
-   python src\main.py data\bad_records_test.csv
+   python src\main.py data\raw\complaints.csv ai\outputs\chatgpt_results.csv
+   python src\main.py data\raw\complaints.csv tests\fixtures\bad_ai_results_test.csv
+   python src\main.py tests\fixtures\bad_records_test.csv
    git add .
    git commit -m "Add Python vs ChatGPT comparison step"
    git push
    ```
 5. **Check.**
-   - Run 1 prints agreement percentages and creates `outputs/comparison.csv` with 24 rows.
+   - Run 1 prints agreement percentages and creates `data/processed/comparison.csv` with 24 rows.
    - Hand-count one pair (for example Python vs assigned "yes" rows divided by 24) and confirm it matches the printed percentage.
    - Run 2 reports the unknown ID, duplicate, invalid category, invalid urgency and the missing `C024`, with no traceback.
    - Run 3 (the earlier bad-record test) still works.
@@ -408,7 +408,7 @@ Based on the approved PRD (`docs/PRD.md`). For a beginner on Windows with VS Cod
    - known limits.
 4. **Commands.**
    ```
-   python src\main.py data\complaints.csv ai\chatgpt_results.csv
+   python src\main.py data\raw\complaints.csv ai\outputs\chatgpt_results.csv
    git grep -n -i -E "api_key|secret|token|@"
    git status
    git log --oneline

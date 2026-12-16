@@ -21,13 +21,12 @@ Add small automated tests for the key functions, finish the README, check every 
 | Edit | `docs/test_log.md` | Add the automated run and the manual tests from Tickets 1–8 |
 | Create | `docs/final_checklist.md` | All 40 PRD criteria with evidence |
 | Edit | `README.md` | Finish the README |
-| Edit | `docs/PRD.md` | Add one line listing the small changes (see `tickets/00-index.md`) |
+| Edit | `docs/PRD.md` | Add one line listing the small changes (see `docs/tickets/00-index.md`) |
 
 ## Steps
 
 1. Create the test files:
    ```
-   mkdir tests
    New-Item tests\test_loader.py, tests\test_classifier.py, tests\test_stats.py, tests\test_comparison.py, tests\test_ai_json.py -ItemType File
    ```
 2. Use `unittest` from the standard library. At the top of each test file, add the `src` folder to the import path using `pathlib` and `sys.path`, so the tests can import your modules. Tests use small made-up records written inside the test, **not** the real data files, so they stay fast and predictable. Each test has a clear name that says what it checks. Write at least these (about 20 in total):
@@ -47,7 +46,7 @@ Add small automated tests for the key functions, finish the README, check every 
    - what each output file contains,
    - the workflow in 6–8 short steps with a link to `docs/workflow.md`,
    - known limits.
-6. Create `docs/final_checklist.md`: a table with all 40 PRD criteria, a tick box and the file or command that proves each. Fix anything not met. Add one line to `docs/PRD.md` listing the small changes from `tickets/00-index.md`.
+6. Create `docs/final_checklist.md`: a table with all 40 PRD criteria, a tick box and the file or command that proves each. Fix anything not met. Add one line to `docs/PRD.md` listing the small changes from `docs/tickets/00-index.md`.
 7. Privacy and secrets scan:
    ```
    git grep -n -i -E "api_key|secret|token|@"
@@ -66,7 +65,8 @@ Add small automated tests for the key functions, finish the README, check every 
    ```
    Then delete the temporary copy and go back to your project folder.
 9. Confirm the GitHub page shows the latest files and at least 5 meaningful commits (`git log --oneline`). If your assessor needs access, make the repository public (safe, since the data is fictional) or add them as a collaborator. Write down the repository URL for submission.
-10. Rehearse a 2-minute explanation out loud: the problem, how Python classifies, what you asked ChatGPT and how you checked it, why Python and ChatGPT differ, why you kept ChatGPT's wrong answers unchanged in the CSV, and your three critical issues. Practise answering "what does this function do?" for three of your own functions.
+10. Optional evidence: save screenshots in `screenshots/` (a successful `python src\main.py` run, the `unittest` run showing `OK`, your ChatGPT classification chat, and the GitHub repository page). Don't include any real personal data.
+11. Rehearse a 2-minute explanation out loud: the problem, how Python classifies, what you asked ChatGPT and how you checked it, why Python and ChatGPT differ, why you kept ChatGPT's wrong answers unchanged in the CSV, and your three critical issues. Practise answering "what does this function do?" for three of your own functions.
 
 ## Acceptance criteria
 

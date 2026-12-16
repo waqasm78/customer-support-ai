@@ -15,8 +15,8 @@ Count the results, write a summary, save the Python output files, and prove the 
 |---|---|---|
 | Create | `src/stats.py` | Counts, summary text, saving outputs |
 | Edit | `src/main.py` | Call the stats functions |
-| Create (by the script) | `outputs/python_results.csv` | One row per complaint with Python results |
-| Create (by the script) | `outputs/python_summary.txt` | The summary |
+| Create (by the script) | `data/processed/python_results.csv` | One row per complaint with Python results |
+| Create (by the script) | `data/processed/python_summary.txt` | The summary |
 | Create | `docs/test_log.md` | Table of manual test results |
 
 ## Steps
@@ -31,7 +31,7 @@ Count the results, write a summary, save the Python output files, and prove the 
    - `most_common(counts)`: returns the name with the highest count (if tied, return all tied names).
    - `average(values)`: returns a `float`. If the list is empty it returns `0.0` and doesn't crash (catch `ZeroDivisionError` or check first).
    - `build_summary(valid, skipped, ...)`: returns text with: total loaded, total skipped, counts per assigned category, counts per Python category, counts per assigned priority, counts per Python priority, most common category, number of urgent complaints, average words per complaint (1 decimal), and the percentage of `Needs Review` (a float).
-   - `save_results(records, summary_text, folder)`: creates the `outputs` folder if it is missing, writes `python_results.csv` with the `csv` module (columns: `customer_id`, `customer_name`, `query_category`, `complaint_priority`, `python_category`, `python_priority`, `urgent`, `word_count`) and writes the summary text to `python_summary.txt`.
+   - `save_results(records, summary_text, folder)`: creates the `data/processed` folder if it is missing, writes `python_results.csv` with the `csv` module (columns: `customer_id`, `customer_name`, `query_category`, `complaint_priority`, `python_category`, `python_priority`, `urgent`, `word_count`) and writes the summary text to `python_summary.txt`.
 3. In `main.py`, after classification call `build_summary`, print it, and call `save_results`.
 4. Run the tests below. Fill in `docs/test_log.md` as a table: test, what you did, expected, actual, pass or fail.
 5. Tune keywords or priority words if needed. Then **freeze** them: from now on don't change `config.py` word lists.
@@ -58,13 +58,13 @@ Count the results, write a summary, save the Python output files, and prove the 
 
 | Check | Command | Expected |
 |---|---|---|
-| Normal run | `python src\main.py` then `Get-Content outputs\python_summary.txt` | Summary printed and saved, same text |
-| Assigned counts | `Import-Csv data\complaints.csv \| Group-Object query_category \| Select-Object Name, Count` | Same as the summary |
-| Python counts | `Import-Csv outputs\python_results.csv \| Group-Object python_category \| Select-Object Name, Count` | Same as the summary, total 24 |
-| Row count | `(Import-Csv outputs\python_results.csv).Count` | `24` |
-| Outputs folder created | `Remove-Item outputs -Recurse` then `python src\main.py` | Folder and both files are back |
-| Bad records | `python src\main.py data\bad_records_test.csv` | Bad rows reported, summary shows skipped count |
+| Normal run | `python src\main.py` then `Get-Content data\processed\python_summary.txt` | Summary printed and saved, same text |
+| Assigned counts | `Import-Csv data\raw\complaints.csv \| Group-Object query_category \| Select-Object Name, Count` | Same as the summary |
+| Python counts | `Import-Csv data\processed\python_results.csv \| Group-Object python_category \| Select-Object Name, Count` | Same as the summary, total 24 |
+| Row count | `(Import-Csv data\processed\python_results.csv).Count` | `24` |
+| Outputs recreated | `Remove-Item data\processed\* -Recurse` then `python src\main.py` | `python_results.csv` and `python_summary.txt` are back |
+| Bad records | `python src\main.py tests\fixtures\bad_records_test.csv` | Bad rows reported, summary shows skipped count |
 | Missing file | `python src\main.py data\no_such_file.csv` | Friendly message, no traceback |
-| Empty data | `Get-Content data\complaints.csv -TotalCount 1 \| Set-Content data\temp_header_only.csv` then `python src\main.py data\temp_header_only.csv` then `Remove-Item data\temp_header_only.csv` | `Loaded 0 valid records`, zero counts, no crash |
+| Empty data | `Get-Content data\raw\complaints.csv -TotalCount 1 \| Set-Content tests\fixtures\temp_header_only.csv` then `python src\main.py tests\fixtures\temp_header_only.csv` then `Remove-Item tests\fixtures\temp_header_only.csv` | `Loaded 0 valid records`, zero counts, no crash |
 | Same every time | Run twice into `run1.txt` and `run2.txt`, then `Compare-Object (Get-Content run1.txt) (Get-Content run2.txt)`, then delete both | Nothing printed |
 | Spot-check | Read 5 rows of `python_results.csv` against the complaint text | Sensible, or explainable |

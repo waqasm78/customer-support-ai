@@ -63,8 +63,8 @@ Turn the results into what a manager reads: an action plan and a short managemen
 |---|---|---|
 | Word count | `(Get-Content reports\management_report.md \| Measure-Object -Word).Words` | About 400–800 |
 | Headings present | Look for the eight headings | All present |
-| IDs are real | `$ids = (Import-Csv data\complaints.csv).customer_id; Select-String -Path reports\management_report.md, reports\action_plan.md -Pattern 'C\d{3}' -AllMatches \| ForEach-Object { $_.Matches.Value } \| Sort-Object -Unique \| Where-Object { $_ -notin $ids }` | Nothing printed |
+| IDs are real | `$ids = (Import-Csv data\raw\complaints.csv).customer_id; Select-String -Path reports\management_report.md, reports\action_plan.md -Pattern 'C\d{3}' -AllMatches \| ForEach-Object { $_.Matches.Value } \| Sort-Object -Unique \| Where-Object { $_ -notin $ids }` | Nothing printed |
 | Numbers traceable | List each number in the report next to the file it came from (in a scratch note) | Every number has a source |
 | Plain English | Read the report aloud, or give it to someone who hasn't seen the project | They can say what the three issues are |
 | Action plan complete | Check the table | 3 rows, no empty cell |
-| Workflow works | Follow `workflow.md` re-run commands exactly | `outputs\` files are created again with no errors |
+| Workflow works | Follow `workflow.md` re-run commands exactly | `data\processed\` files are created again with no errors |
