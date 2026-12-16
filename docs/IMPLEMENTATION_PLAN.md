@@ -2,6 +2,8 @@
 
 Based on the approved PRD (`docs/PRD.md`). For a beginner on Windows with VS Code, Python 3, ChatGPT Free, Git and GitHub. Nothing here needs paid tools, APIs, cloud hosting, a database or Python packages.
 
+> **Note:** The tickets in `tickets/` replace this plan where they differ. The main differences: the Python code is split into several files in `src/` (not one `main.py`); ChatGPT's analysis and replies are also saved as JSON (Ticket 6); Python also gives a rule-based priority (Ticket 3); `reports/critical_issues.md` is created in Ticket 7 and `reports/action_plan.md` in Ticket 8; and small `unittest` tests are added in Ticket 9. Follow the tickets, and use this plan for the overall picture.
+
 ## How to use this plan
 
 - Do the stages in order. Don't start a stage until the "Done when" list of the previous one is true.
