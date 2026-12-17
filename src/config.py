@@ -27,3 +27,49 @@ PRIORITY_SCORES = {"High": 3, "Moderate": 2, "Low": 1}
 # config.py is in src, so the project folder is one level up.
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DATA_FILE = PROJECT_ROOT / "data" / "raw" / "complaints.csv"
+
+# ---- Ticket 3: classification word lists ----
+# Words are lowercase with no apostrophes, because clean_text removes punctuation.
+# Each category has a list of words or phrases. The category with the most
+# matches wins.
+CATEGORY_KEYWORDS = {
+    "Payment Issue": [
+        "charged", "charge", "payment", "refund", "billing",
+        "invoice", "card", "deducted", "overcharged", "transaction",
+    ],
+    "Delivery Delay": [
+        "delivery", "delivered", "late", "delay", "shipping",
+        "parcel", "courier", "tracking", "arrived", "package",
+    ],
+    "Product Defect": [
+        "broken", "defective", "damaged", "faulty", "cracked",
+        "not working", "stopped working", "wrong item", "quality", "scratched",
+    ],
+    "Customer Service": [
+        "support", "agent", "rude", "unhelpful", "ignored",
+        "no reply", "representative", "hung up", "staff",
+    ],
+    "Account Problem": [
+        "login", "log in", "password", "locked", "username",
+        "reset", "sign in", "verification", "account",
+    ],
+}
+
+# If any of these appear, the Python priority is High.
+HIGH_WORDS = [
+    "urgent", "immediately", "fraud", "charged twice", "still waiting",
+    "never arrived", "locked out", "stolen", "unsafe", "cancel",
+    "lawyer", "legal",
+]
+
+# If no High word appears but one of these does, the priority is Moderate.
+MODERATE_WORDS = [
+    "late", "delayed", "delay", "wrong", "damaged", "broken", "faulty",
+    "not working", "no reply", "ignored", "cannot", "unable", "waiting",
+    "refund", "overcharged", "reset",
+]
+
+# Words that mark a complaint as urgent (the urgent flag).
+URGENT_WORDS = [
+    "urgent", "immediately", "charged twice", "fraud", "still waiting",
+]

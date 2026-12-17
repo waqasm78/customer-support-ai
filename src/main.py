@@ -1,14 +1,32 @@
 # main.py - entry point. Run: python src\main.py [complaints_csv_path]
 import sys
 
+from classifier import classify_record
 from config import DEFAULT_DATA_FILE
 from loader import (
     add_fields,
-    display_records,
     group_by_category,
     load_and_validate,
     sort_records,
 )
+
+
+def display_classified(records):
+    """Print assigned and Python results side by side."""
+    print(
+        f"{'ID':<6}{'Assigned category':<19}{'Python category':<19}"
+        f"{'Assigned':<10}{'Python':<10}{'Urgent':<8}Complaint"
+    )
+    print("-" * 105)
+    for r in records:
+        text = r["complaint_text"]
+        if len(text) > 30:
+            text = text[:30] + "..."
+        print(
+            f"{r['customer_id']:<6}{r['query_category']:<19}"
+            f"{r['python_category']:<19}{r['complaint_priority']:<10}"
+            f"{r['python_priority']:<10}{str(r['urgent']):<8}{text}"
+        )
 
 
 def main():
@@ -29,11 +47,12 @@ def main():
         return
 
     records = [add_fields(record) for record in valid]
+    records = [classify_record(record) for record in records]
     records = sort_records(records)
     groups = group_by_category(records)
 
     print()
-    display_records(records)
+    display_classified(records)
     print()
     for category, items in groups.items():
         print(f"{category}: {len(items)}")
