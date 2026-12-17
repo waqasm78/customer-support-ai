@@ -1,14 +1,19 @@
 # main.py - entry point. Run: python src\main.py [complaints_csv_path]
 import sys
+from pathlib import Path
 
 from classifier import classify_record
-from config import DEFAULT_DATA_FILE
+from config import DEFAULT_DATA_FILE, PROJECT_ROOT
 from loader import (
     add_fields,
     group_by_category,
     load_and_validate,
     sort_records,
 )
+from stats import build_summary, save_results
+
+# the script writes its output files here
+PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 
 
 def display_classified(records):
@@ -43,7 +48,8 @@ def main():
         row_id = item["row"].get("customer_id") or "(no ID)"
         print(f"  Skipped {row_id}: {item['reason']}")
 
-    if not valid:
+    # missing file: the loader already printed a message, so stop here
+    if not Path(path).exists():
         return
 
     records = [add_fields(record) for record in valid]
@@ -56,6 +62,13 @@ def main():
     print()
     for category, items in groups.items():
         print(f"{category}: {len(items)}")
+
+    # summary: print it and save it (an empty file gives zero counts)
+    summary_text = build_summary(records, skipped)
+    print()
+    print(summary_text)
+    save_results(records, summary_text, PROCESSED_DIR)
+    print(f"\nSaved results to {PROCESSED_DIR}")
 
 
 if __name__ == "__main__":

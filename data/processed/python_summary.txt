@@ -1,0 +1,38 @@
+PYTHON SUMMARY
+========================================
+Total records loaded: 24
+Total records skipped: 0
+
+Complaints per assigned category:
+  Payment Issue: 5
+  Delivery Delay: 5
+  Product Defect: 5
+  Customer Service: 5
+  Account Problem: 4
+Complaints per Python category:
+  Payment Issue: 6
+  Delivery Delay: 5
+  Product Defect: 1
+  Customer Service: 4
+  Account Problem: 4
+  Needs Review: 4
+Complaints per assigned priority:
+  High: 8
+  Moderate: 9
+  Low: 7
+Complaints per Python priority:
+  High: 6
+  Moderate: 7
+  Low: 11
+Assigned category and priority together:
+  Payment Issue: High 2, Moderate 2, Low 1
+  Delivery Delay: High 2, Moderate 2, Low 1
+  Product Defect: High 2, Moderate 2, Low 1
+  Customer Service: High 1, Moderate 2, Low 2
+  Account Problem: High 1, Moderate 1, Low 2
+
+Most common assigned category: Payment Issue, Product Defect, Delivery Delay, Customer Service
+Most common Python category: Payment Issue
+Urgent complaints: 8
+Average words per complaint: 25.8
+Needs Review: 16.7%
