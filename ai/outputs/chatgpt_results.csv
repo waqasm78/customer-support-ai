@@ -1,0 +1,25 @@
+customer_id,ai_category,ai_urgency,ai_reason
+C001,Payment Issue,High,Duplicate charge affecting essential monthly bills
+C002,Delivery Delay,Moderate,Parcel is five days late with no tracking updates
+C003,Product Defect,High,Kettle sparked and smelled of burning creating a safety risk
+C004,Customer Service,Moderate,Three support emails received no response
+C005,Account Problem,High,Locked account prevents urgent delivery address change
+C006,Payment Issue,Moderate,Checkout charge was higher than the displayed price
+C007,Delivery Delay,High,Order marked delivered but not received and refund requested
+C008,Product Defect,Moderate,Backpack zip broke after one week of normal use
+C009,Customer Service,Low,Agent needs better warranty training
+C010,Account Problem,Low,Customer cannot find account email change option
+C011,Payment Issue,High,Refund is three weeks overdue and customer demands payment today
+C012,Delivery Delay,High,Delivery is delayed and support is ignoring messages
+C013,Product Defect,High,Charger overheated and melted the plug creating a fire risk
+C014,Customer Service,High,Agent was rude and hung up during a missing item report
+C015,Account Problem,Moderate,Downloaded invoice shows personal name instead of company name
+C016,Delivery Delay,Low,Order arrived one day late with no major inconvenience
+C017,Product Defect,Moderate,Shirt has a stain and incorrect colour
+C018,Customer Service,Low,Live chat was slow but agent was helpful
+C019,Account Problem,High,Password reset emails are not arriving
+C020,Payment Issue,High,Payment deducted but order shows unpaid
+C021,Delivery Delay,High,Urgent baby milk powder delivery is nine days late
+C022,Customer Service,Moderate,Repeated transfers and no clear return answer
+C023,Account Problem,Low,Account profile contains a spelling mistake
+C024,Product Defect,Low,Packaging was dented but headphones work fine
