@@ -1,0 +1,24 @@
+C001: I was charged twice for the same order and I need the extra payment returned today. This is urgent because the money was meant for my monthly bills.
+C002: My parcel was supposed to arrive last Monday and it is now five days late. The tracking page has not changed since Tuesday.
+C003: The electric kettle I received sparked and smelled of burning the first time I plugged it in. I stopped using it at once because it feels unsafe.
+C004: I have emailed  your support team  three times about my order and nobody has replied.  I just want someone to answer my question.
+C005: I cannot log in to my account and it says my account is locked. I have an order waiting and I need access immediately to change the delivery address.
+C006: The website showed a price of 3500 rupees but my card was charged 3900 rupees at checkout. Please explain the difference.
+C007: My order never arrived but the courier says it was delivered. It was a gift for my mother whose birthday is tomorrow and I want my money back.
+C008: The zip on my new backpack broke after only one week of normal use. The quality is much worse than the photos on the website.
+C009: The agent I spoke to on the phone was polite but could not answer my question about warranty. It would be nice if staff had better training.
+C010: I would like to change the email address on my account but I cannot find the option in settings. A small guide on the website would help.
+C011: My refund for a returned jacket was promised in seven days and it has been three weeks. I am still waiting and I will close my account if it is not paid today.
+C012: The courier left a note saying I was not home but I was in all day and nobody knocked. The delivery is now delayed by two days and support keeps ignoring my messages.
+C013: The phone charger I bought overheated and melted the plug. I am worried about a fire and I want a replacement today.
+C014: Your support agent was RUDE and hung up on me while I was reporting a missing item. I am VERY ANGRY and I will stop shopping with you.
+C015: I would like an invoice with my company name on it for my last order. The invoice I downloaded only shows my personal name.
+C016: My order arrived a day later than the estimated date. It was not a big problem but a delivery update message would be useful.
+C017: The blue shirt I ordered has a stain on the front and the colour is different from the picture. I would like a replacement or a refund.
+C018: The live chat took a long time to open but the agent was helpful in the end. Maybe add more agents in the evening.
+C019: I asked for a password reset link three times and no email arrived. I have checked my spam folder and I still cannot sign in.
+C020: My bank says the payment of 2800 rupees was deducted but your website shows the order as unpaid. Please check my transaction.
+C021: I ordered baby milk powder nine days ago and it has STILL not been delivered.  I needed it URGENTLY and had to buy it from another shop.
+C022: I was transferred between three departments and each person asked me to explain my problem again. Nobody gave me a clear answer about my return.
+C023: My name is spelled wrong on my account profile. It is a small thing but I would like it corrected when you have time.
+C024: The box of my new headphones was slightly dented but the headphones work fine. I am only mentioning it as feedback for your packaging.

@@ -1,0 +1,9 @@
+customer_id,ai_category,ai_urgency,ai_reason
+C017,Product Defect,Moderate,Shirt has a stain and incorrect colour
+C018,Customer Service,Low,Live chat was slow but agent was helpful
+C019,Account Problem,High,Password reset emails are not arriving
+C020,Payment Issue,High,Payment deducted but order shows unpaid
+C021,Delivery Delay,High,Urgent baby milk powder delivery is nine days late
+C022,Customer Service,Moderate,Repeated transfers and no clear return answer
+C023,Account Problem,Low,Account profile contains a spelling mistake
+C024,Product Defect,Low,Packaging was dented but headphones work fine

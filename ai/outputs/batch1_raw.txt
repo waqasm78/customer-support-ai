@@ -1,0 +1,9 @@
+customer_id,ai_category,ai_urgency,ai_reason
+C001,Payment Issue,High,Duplicate charge affecting essential monthly bills
+C002,Delivery Delay,Moderate,Parcel is five days late with no tracking updates
+C003,Product Defect,High,Kettle sparked and smelled of burning creating a safety risk
+C004,Customer Service,Moderate,Three support emails received no response
+C005,Account Problem,High,Locked account prevents urgent delivery address change
+C006,Payment Issue,Moderate,Checkout charge was higher than the displayed price
+C007,Delivery Delay,High,Order marked delivered but not received and refund requested
+C008,Product Defect,Moderate,Backpack zip broke after one week of normal use

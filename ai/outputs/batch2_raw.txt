@@ -1,0 +1,9 @@
+customer_id,ai_category,ai_urgency,ai_reason
+C009,Customer Service,Low,Agent needs better warranty training
+C010,Account Problem,Low,Customer cannot find account email change option
+C011,Payment Issue,High,Refund is three weeks overdue and customer demands payment today
+C012,Delivery Delay,High,Delivery is delayed and support is ignoring messages
+C013,Product Defect,High,Charger overheated and melted the plug creating a fire risk
+C014,Customer Service,High,Agent was rude and hung up during a missing item report
+C015,Account Problem,Moderate,Downloaded invoice shows personal name instead of company name
+C016,Delivery Delay,Low,Order arrived one day late with no major inconvenience

@@ -1,0 +1,8 @@
+C009: The agent I spoke to on the phone was polite but could not answer my question about warranty. It would be nice if staff had better training.
+C010: I would like to change the email address on my account but I cannot find the option in settings. A small guide on the website would help.
+C011: My refund for a returned jacket was promised in seven days and it has been three weeks. I am still waiting and I will close my account if it is not paid today.
+C012: The courier left a note saying I was not home but I was in all day and nobody knocked. The delivery is now delayed by two days and support keeps ignoring my messages.
+C013: The phone charger I bought overheated and melted the plug. I am worried about a fire and I want a replacement today.
+C014: Your support agent was RUDE and hung up on me while I was reporting a missing item. I am VERY ANGRY and I will stop shopping with you.
+C015: I would like an invoice with my company name on it for my last order. The invoice I downloaded only shows my personal name.
+C016: My order arrived a day later than the estimated date. It was not a big problem but a delivery update message would be useful.

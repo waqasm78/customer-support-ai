@@ -1,0 +1,8 @@
+C001: I was charged twice for the same order and I need the extra payment returned today. This is urgent because the money was meant for my monthly bills.
+C002: My parcel was supposed to arrive last Monday and it is now five days late. The tracking page has not changed since Tuesday.
+C003: The electric kettle I received sparked and smelled of burning the first time I plugged it in. I stopped using it at once because it feels unsafe.
+C004: I have emailed  your support team  three times about my order and nobody has replied.  I just want someone to answer my question.
+C005: I cannot log in to my account and it says my account is locked. I have an order waiting and I need access immediately to change the delivery address.
+C006: The website showed a price of 3500 rupees but my card was charged 3900 rupees at checkout. Please explain the difference.
+C007: My order never arrived but the courier says it was delivered. It was a gift for my mother whose birthday is tomorrow and I want my money back.
+C008: The zip on my new backpack broke after only one week of normal use. The quality is much worse than the photos on the website.
