@@ -389,6 +389,8 @@ Mark each item **Verified**, **Corrected** (and note the fix) or **Rejected** in
 - Small `unittest` tests (standard library only) are added in `tests/`.
 - New files: `reports/critical_issues.md`, `docs/workflow.md`, `docs/final_checklist.md`, `docs/classification_rules.md`, `docs/test_log.md`, `docs/data_notes.md`, `tests/fixtures/bad_ai_json_test.json`, `tests/fixtures/bad_ai_json_syntax_test.json`.
 
+- Ticket 9 checked these changes against `docs/tickets/00-index.md` (section "Small changes from the PRD and plan") and `docs/final_checklist.md`.
+
 ## Further Notes
 
 - **Explain it (for the viewing).** Python is the strict rule-follower that is fast and consistent but only knows the keywords it was given. ChatGPT understands meaning but can make mistakes. Comparing both, and checking the AI against the source, gives a result that is better than either alone.
