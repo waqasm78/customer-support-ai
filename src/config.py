@@ -73,3 +73,17 @@ MODERATE_WORDS = [
 URGENT_WORDS = [
     "urgent", "immediately", "charged twice", "fraud", "still waiting",
 ]
+
+# ---- Ticket 6: checks on the AI JSON file ----
+# The only values allowed for "expectation" in ai_analysis.json.
+ALLOWED_EXPECTATIONS = ["refund", "replacement", "apology", "fix", "other"]
+
+# Phrases that may mean a reply promises something the complaint never stated.
+# Python only warns about these. You decide if the reply is really a problem.
+RISKY_PHRASES = [
+    "guarantee", "within 24 hours", "within 48 hours",
+    "will be refunded", "full refund", "compensation",
+]
+
+# Default place of the merged AI JSON file.
+DEFAULT_AI_JSON_FILE = PROJECT_ROOT / "ai" / "outputs" / "ai_analysis.json"

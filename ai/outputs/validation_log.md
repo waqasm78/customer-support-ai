@@ -53,8 +53,60 @@
 | Account management | Improvement area | none listed | Yes: C005, C010, C019, C023 | Verified | Login recovery (C005, C019), account updates (C010, C023). |
 | Website experience | Improvement area | none listed | Yes: C008, C010, C015, C017 | Verified | Photo accuracy (C008, C017), self-service guide (C010), invoice options (C015). |
 | Packaging | Improvement area | none listed | No: C024 | Corrected | Only C024 mentions packaging. One real example, low urgency. Keep as a minor note, not a main area. |
-| Recommendations 1 to 8 | Recommendation | none listed | Partly (5 of 8) | Corrected | Rec 1: C001, C006, C020. Rec 3: C002, C007, C016. Rec 4: C003, C013. Rec 5: C009, C014. Rec 7: C010, C015, C019. These are fine. Rec 2 rests on C011 only. Rec 6 rests on C022 only. Rec 8 (monthly monitoring) is an internal step that no complaint raises. |
+| Rec 1: Payment verification | Recommendation | none listed | Yes: C001, C006, C020 | Verified | Duplicate charge (C001), price mismatch (C006), paid but shown unpaid (C020). |
+| Rec 2: Refund service targets | Recommendation | none listed | No: C011 | Corrected | Rests on C011 only. C007 and C017 ask for refunds but don't criticise the process. Weak on its own. |
+| Rec 3: Delivery tracking and notifications | Recommendation | none listed | Yes: C002, C007, C016 | Verified | Stuck tracking (C002), falsely marked delivered (C007), wants an update message (C016). |
+| Rec 4: Product safety checks | Recommendation | none listed | Yes: C003, C013 | Verified | Sparking kettle (C003), overheated charger with melted plug (C013). |
+| Rec 5: Train support staff | Recommendation | none listed | Yes: C009, C014 | Verified | Better training (C009), rude agent (C014). |
+| Rec 6: Unified support ticket system | Recommendation | none listed | No: C022 | Corrected | Rests on C022 only (repeated transfers, had to explain again). One example is thin support. |
+| Rec 7: Self-service features | Recommendation | none listed | Yes: C010, C015, C019 | Verified | No guide for email change (C010), no company-name invoice option (C015), reset emails not arriving (C019). |
+| Rec 8: Monitor complaints monthly | Recommendation | none listed | No: none | Corrected | Internal step that no complaint raises. Kept as general advice only, not backed by the complaints. |
 
 ## Part 3: Format fixes
 
 None
+
+## Part 4: Replies (Ticket 6)
+
+Check each reply fits the complaint, promises nothing that was not stated, and the expectation fits. Review every risky-phrase warning from Python.
+
+| ID | Expectation | Reply fits? | Promises nothing extra? | Verdict | Note |
+|---|---|---|---|---|---|
+| C001 | | | | | |
+| C002 | | | | | |
+| C003 | | | | | |
+| C004 | | | | | |
+| C005 | | | | | |
+| C006 | | | | | |
+| C007 | | | | | |
+| C008 | | | | | |
+| C009 | | | | | |
+| C010 | | | | | |
+| C011 | | | | | |
+| C012 | | | | | |
+| C013 | | | | | |
+| C014 | | | | | |
+| C015 | | | | | |
+| C016 | | | | | |
+| C017 | | | | | |
+| C018 | | | | | |
+| C019 | | | | | |
+| C020 | | | | | |
+| C021 | | | | | |
+| C022 | | | | | |
+| C023 | | | | | |
+| C024 | | | | | |
+
+### Risky-phrase warnings reviewed
+
+| ID | Phrase | Decision | Note |
+|---|---|---|---|
+| | | | |
+
+## Part 5: JSON analysis content (Ticket 6)
+
+For each recurring concern, check that at least two of its IDs really mention it. Then check each improvement area and recommendation.
+
+| Item | Type | Do at least 2 complaints really say it? | Verdict | Note |
+|---|---|---|---|---|
+| | | | | |

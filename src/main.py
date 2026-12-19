@@ -2,8 +2,9 @@
 import sys
 from pathlib import Path
 
+from ai_json import count_expectations, find_risky_replies, load_json, validate_ai_json
 from classifier import classify_record
-from config import DEFAULT_DATA_FILE, PROJECT_ROOT
+from config import DEFAULT_AI_JSON_FILE, DEFAULT_DATA_FILE, PROJECT_ROOT
 from loader import (
     add_fields,
     group_by_category,
@@ -32,6 +33,31 @@ def display_classified(records):
             f"{r['python_category']:<19}{r['complaint_priority']:<10}"
             f"{r['python_priority']:<10}{str(r['urgent']):<8}{text}"
         )
+
+
+def show_ai_json_check(path, records):
+    """Load the AI JSON file, then print problems, warnings and counts."""
+    print("\nAI JSON CHECK")
+    data = load_json(path)
+    if data is None:  # load_json already printed the reason
+        return
+
+    valid_ids = {record["customer_id"] for record in records}
+    problems = validate_ai_json(data, valid_ids)
+    if problems:
+        print(f"Problems found: {len(problems)}")
+        for problem in problems:
+            print(f"  Problem: {problem}")
+    else:
+        print("No problems found.")
+
+    # only run the other checks when the file has the right shape
+    if isinstance(data, dict) and isinstance(data.get("complaints"), list):
+        for warning in find_risky_replies(data):
+            print(f"  Warning: {warning}")
+        print("Expectation counts:")
+        for name, number in count_expectations(data).items():
+            print(f"  {name}: {number}")
 
 
 def main():
@@ -69,6 +95,14 @@ def main():
     print(summary_text)
     save_results(records, summary_text, PROCESSED_DIR)
     print(f"\nSaved results to {PROCESSED_DIR}")
+
+    # Ticket 6: check the AI JSON. The 3rd path is the JSON file.
+    # (The 2nd path is the ChatGPT results CSV, used from Ticket 7.)
+    if len(sys.argv) > 3:
+        json_path = sys.argv[3]
+    else:
+        json_path = DEFAULT_AI_JSON_FILE
+    show_ai_json_check(json_path, records)
 
 
 if __name__ == "__main__":

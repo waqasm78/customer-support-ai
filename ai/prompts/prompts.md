@@ -26,3 +26,30 @@ Below are 24 customer complaints. Use only this text and do not invent facts. Gi
 | Chat | Date | Notes (for example: split into batches because of the free plan limit) |
 |---|---|---|
 | new chat | | |
+
+## Prompt C: suggested replies and expectation (JSON, new chat for each batch)
+
+Date used: 2026-12-18 (change this if you run it on another day).
+Used with `batch1_input.txt`, `batch2_input.txt` and `batch3_input.txt`. Complaints were sent as ID and text only.
+
+For each complaint below return JSON only, in a code block: an array of objects with the keys customer_id, expectation (exactly one of: refund, replacement, apology, fix, other) and suggested_response (a polite reply of 2 to 3 sentences). Do not promise refund amounts, dates or anything not stated in the complaint. One object per complaint and nothing else.
+
+[batch pasted here]
+
+| Batch | Chat | Date | Notes |
+|---|---|---|---|
+| 1 (C001-C008) | new chat | | |
+| 2 (C009-C016) | new chat | | |
+| 3 (C017-C024) | new chat | | |
+
+## Prompt D: convert the analysis to JSON (same chat as the analysis, or a new chat with `analysis_raw.txt` pasted in)
+
+Date used: 2026-12-18 (change this if you run it on another day).
+
+Convert the analysis below into JSON only, in a code block, with these keys: recurring_concerns (a list of objects with concern and customer_ids), improvement_areas (a list of strings) and recommendations (a list of strings). Do not add or change any content.
+
+[analysis_raw.txt pasted here]
+
+| Chat | Date | Notes |
+|---|---|---|
+| | | |

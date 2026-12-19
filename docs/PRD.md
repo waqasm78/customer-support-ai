@@ -201,7 +201,8 @@ customer-support-ai/
     fixtures/    bad_records_test.csv, bad_ai_results_test.csv,
                  bad_ai_json_test.json, bad_ai_json_syntax_test.json
   ai/
-    prompts/     prompts.md, batch1_input.txt, batch2_input.txt, batch3_input.txt
+    prompts/     prompts.md, batch1_input.txt, batch2_input.txt, batch3_input.txt,
+                 all24_input.txt
     outputs/     batch1_raw.txt, batch2_raw.txt, batch3_raw.txt, analysis_raw.txt,
                  replies_raw.txt, analysis_json_raw.txt, chatgpt_results.csv,
                  ai_analysis.json, validation_log.md
