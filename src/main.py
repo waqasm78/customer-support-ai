@@ -1,9 +1,18 @@
-# main.py - entry point. Run: python src\main.py [complaints_csv_path]
+# main.py - entry point.
+# Run: python src\main.py [complaints_csv] [chatgpt_results_csv] [ai_json]
 import sys
 from pathlib import Path
 
 from ai_json import count_expectations, find_risky_replies, load_json, validate_ai_json
 from classifier import classify_record
+from comparison import (
+    agreement,
+    build_comparison_rows,
+    count_category_mismatches,
+    load_and_check_ai,
+    match_results,
+    save_comparison,
+)
 from config import DEFAULT_AI_JSON_FILE, DEFAULT_DATA_FILE, PROJECT_ROOT
 from loader import (
     add_fields,
@@ -15,6 +24,8 @@ from stats import build_summary, save_results
 
 # the script writes its output files here
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
+# default place of the ChatGPT results CSV (2nd path on the command line)
+DEFAULT_AI_RESULTS_FILE = PROJECT_ROOT / "ai" / "outputs" / "chatgpt_results.csv"
 
 
 def display_classified(records):
@@ -60,6 +71,40 @@ def show_ai_json_check(path, records):
             print(f"  {name}: {number}")
 
 
+def show_comparison(path, records):
+    """Compare Python, ChatGPT and the assigned labels, then save and print."""
+    print("\nCOMPARISON: PYTHON VS CHATGPT")
+    if len(records) == 0:
+        print("No valid complaints, so there is nothing to compare.")
+        return
+
+    valid_ids = {record["customer_id"] for record in records}
+    ai_rows, skipped = load_and_check_ai(path, valid_ids)
+    if ai_rows is None:  # load_ai_results already printed the reason
+        return
+
+    print(f"Loaded {len(ai_rows)} valid ChatGPT rows. Skipped {len(skipped)}.")
+    for item in skipped:
+        row_id = (item["row"].get("customer_id") or "").strip() or "(no ID)"
+        print(f"  Skipped {row_id}: {item['reason']}")
+
+    ai_by_id, missing_ids = match_results(records, ai_rows)
+    for customer_id in missing_ids:
+        print(f"  {customer_id}: Missing AI result")
+
+    rows = build_comparison_rows(records, ai_by_id)
+    save_comparison(rows, PROCESSED_DIR)
+
+    print(f"Complaints with a category mismatch: {count_category_mismatches(rows)}")
+    print("Category agreement:")
+    print(f"  Python vs assigned:  {agreement(rows, 'python_matches_assigned')}%")
+    print(f"  ChatGPT vs assigned: {agreement(rows, 'ai_matches_assigned')}%")
+    print(f"  Python vs ChatGPT:   {agreement(rows, 'python_matches_ai')}%")
+    print("Urgency agreement:")
+    print(f"  ChatGPT vs assigned: {agreement(rows, 'ai_urgency_matches_assigned')}%")
+    print(f"Saved comparison to {PROCESSED_DIR / 'comparison.csv'}")
+
+
 def main():
     # a path typed after the script name replaces the default file
     if len(sys.argv) > 1:
@@ -96,8 +141,14 @@ def main():
     save_results(records, summary_text, PROCESSED_DIR)
     print(f"\nSaved results to {PROCESSED_DIR}")
 
+    # Ticket 7: compare with ChatGPT. The 2nd path is the ChatGPT results CSV.
+    if len(sys.argv) > 2:
+        ai_path = sys.argv[2]
+    else:
+        ai_path = DEFAULT_AI_RESULTS_FILE
+    show_comparison(ai_path, records)
+
     # Ticket 6: check the AI JSON. The 3rd path is the JSON file.
-    # (The 2nd path is the ChatGPT results CSV, used from Ticket 7.)
     if len(sys.argv) > 3:
         json_path = sys.argv[3]
     else:
