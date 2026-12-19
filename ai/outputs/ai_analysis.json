@@ -1,0 +1,195 @@
+{
+  "complaints": [
+    {
+      "customer_id": "C001",
+      "expectation": "refund",
+      "suggested_response": "We sincerely apologize for the duplicate charge and understand how urgent this is given your monthly bills. We will look into the duplicate payment and review the request to return the extra amount."
+    },
+    {
+      "customer_id": "C002",
+      "expectation": "other",
+      "suggested_response": "We apologize for the delay in delivering your parcel. We understand your concern about the unchanged tracking information and will investigate the shipment status to provide an update."
+    },
+    {
+      "customer_id": "C003",
+      "expectation": "replacement",
+      "suggested_response": "We are very sorry that your electric kettle sparked and smelled of burning. Your safety is important to us, so please do not use the kettle while we investigate the issue and review a suitable replacement."
+    },
+    {
+      "customer_id": "C004",
+      "expectation": "apology",
+      "suggested_response": "We sincerely apologize for not responding to your previous emails. We understand your frustration and would like to address your question as soon as possible."
+    },
+    {
+      "customer_id": "C005",
+      "expectation": "fix",
+      "suggested_response": "We apologize for the inconvenience caused by your locked account. We will look into the login issue and help restore your access so you can manage your pending order and update the delivery address."
+    },
+    {
+      "customer_id": "C006",
+      "expectation": "other",
+      "suggested_response": "We apologize for the confusion regarding the price difference. We will review the advertised price and checkout charge to understand why you were charged 3900 rupees instead of 3500 rupees."
+    },
+    {
+      "customer_id": "C007",
+      "expectation": "refund",
+      "suggested_response": "We sincerely apologize that your order has not reached you despite being marked as delivered. We understand how disappointing this is, especially with your mother's birthday approaching, and will investigate the delivery issue and review your refund request."
+    },
+    {
+      "customer_id": "C008",
+      "expectation": "replacement",
+      "suggested_response": "We are sorry that your backpack zip broke after only one week of normal use. We understand your disappointment with the product quality and would like to review the issue and arrange a suitable replacement."
+    },
+    {
+      "customer_id": "C009",
+      "expectation": "fix",
+      "suggested_response": "Thank you for sharing your feedback. We apologize that our agent could not answer your warranty question, and we will work on improving staff training to provide better support."
+    },
+    {
+      "customer_id": "C010",
+      "expectation": "fix",
+      "suggested_response": "Thank you for bringing this to our attention. We apologize for the difficulty in finding this option and will consider adding a clear guide to help customers update their account email addresses."
+    },
+    {
+      "customer_id": "C011",
+      "expectation": "refund",
+      "suggested_response": "We sincerely apologize for the delay in processing your refund. We understand your frustration, especially after the promised seven-day period, and will look into the matter as a priority."
+    },
+    {
+      "customer_id": "C012",
+      "expectation": "fix",
+      "suggested_response": "We apologize for the failed delivery attempt and the lack of response to your messages. We understand your frustration and will look into the delivery issue and your unanswered support requests."
+    },
+    {
+      "customer_id": "C013",
+      "expectation": "replacement",
+      "suggested_response": "We are very sorry to hear that your charger overheated and melted the plug. Your safety is our priority, so please stop using it immediately, and we will look into your replacement request as a priority."
+    },
+    {
+      "customer_id": "C014",
+      "expectation": "apology",
+      "suggested_response": "We sincerely apologize for the rude behavior you experienced from our support agent. This is not the level of service we aim to provide, and we understand your frustration about the missing item and how the call was handled."
+    },
+    {
+      "customer_id": "C015",
+      "expectation": "other",
+      "suggested_response": "Thank you for contacting us. We understand that you need an invoice showing your company name instead of your personal name, and we will look into how this can be corrected."
+    },
+    {
+      "customer_id": "C016",
+      "expectation": "other",
+      "suggested_response": "Thank you for your feedback. We apologize that your order arrived later than estimated and appreciate your suggestion about delivery update messages, which will help us improve our communication."
+    },
+    {
+      "customer_id": "C017",
+      "expectation": "replacement",
+      "suggested_response": "We sincerely apologize for the stained shirt and the colour difference. We understand your concern and can assist you with arranging a replacement or processing a refund according to our return policy."
+    },
+    {
+      "customer_id": "C018",
+      "expectation": "other",
+      "suggested_response": "Thank you for your feedback and for appreciating our agent's assistance. We apologize for the long wait and will consider your suggestion to add more live chat agents during evening hours."
+    },
+    {
+      "customer_id": "C019",
+      "expectation": "fix",
+      "suggested_response": "We apologize for the inconvenience caused by the password reset issue. Our team will investigate why the reset emails are not reaching you and help restore access to your account."
+    },
+    {
+      "customer_id": "C020",
+      "expectation": "fix",
+      "suggested_response": "We apologize for the confusion regarding your payment status. We will investigate the transaction with the details provided and verify why the order is still showing as unpaid."
+    },
+    {
+      "customer_id": "C021",
+      "expectation": "other",
+      "suggested_response": "We sincerely apologize for the unacceptable delivery delay, especially given the urgency of your order. We understand your frustration and will investigate what caused the delay and review this issue with our delivery team."
+    },
+    {
+      "customer_id": "C022",
+      "expectation": "apology",
+      "suggested_response": "We sincerely apologize for the repeated transfers and the frustration caused by having to explain your issue multiple times. We understand that you deserve a clear answer about your return and will work to ensure your concern is handled properly."
+    },
+    {
+      "customer_id": "C023",
+      "expectation": "fix",
+      "suggested_response": "Thank you for bringing the incorrect name on your account profile to our attention. We apologize for the error and can help you get your name corrected."
+    },
+    {
+      "customer_id": "C024",
+      "expectation": "other",
+      "suggested_response": "Thank you for sharing your feedback about the damaged packaging. We are glad the headphones are working fine and will share your comments with our packaging team to help improve our delivery standards."
+    }
+  ],
+  "recurring_concerns": [
+    {
+      "concern": "Payment and refund issues",
+      "customer_ids": [
+        "C001",
+        "C006",
+        "C011",
+        "C020"
+      ]
+    },
+    {
+      "concern": "Delivery delays and missing orders",
+      "customer_ids": [
+        "C002",
+        "C007",
+        "C012",
+        "C016",
+        "C021"
+      ]
+    },
+    {
+      "concern": "Product quality and defects",
+      "customer_ids": [
+        "C003",
+        "C008",
+        "C013",
+        "C017"
+      ]
+    },
+    {
+      "concern": "Poor customer support",
+      "customer_ids": [
+        "C004",
+        "C009",
+        "C012",
+        "C014",
+        "C018",
+        "C022"
+      ]
+    },
+    {
+      "concern": "Account and login difficulties",
+      "customer_ids": [
+        "C005",
+        "C010",
+        "C019",
+        "C023"
+      ]
+    }
+  ],
+  "improvement_areas": [
+    "Payment management: Prevent duplicate charges, ensure correct checkout prices and reconcile payment records.",
+    "Refund processing: Meet promised refund timelines and communicate delays.",
+    "Delivery operations: Improve courier coordination, tracking accuracy and delivery notifications.",
+    "Product quality control: Test electrical products for safety and inspect products before dispatch.",
+    "Customer support: Improve response times, staff training, agent behaviour and department coordination.",
+    "Account management: Simplify login recovery, account updates and profile editing.",
+    "Website experience: Improve product photo accuracy, invoice options and self-service guidance.",
+    "Packaging: Improve protection during shipping."
+  ],
+  "recommendations": [
+    "Introduce payment verification: Automatically flag duplicate transactions, price discrepancies and payment status mismatches.",
+    "Set refund service targets: Track refund requests and send automatic updates before promised deadlines.",
+    "Improve delivery tracking: Send proactive SMS or email notifications and investigate delayed or falsely marked deliveries.",
+    "Strengthen product safety checks: Immediately investigate reports involving overheating, sparks or melted plugs and review affected products.",
+    "Train customer support staff: Provide product and warranty training and establish standards for polite and helpful communication.",
+    "Create a unified support ticket system: Ensure customers do not have to repeat their complaints when transferred between departments.",
+    "Improve self-service features: Add clear account-management instructions, password recovery and business invoice options.",
+    "Monitor customer complaints: Track complaint categories, resolution times and repeat issues monthly to identify persistent problems.",
+    "Overall conclusion: The most recurring concerns are payment and refund problems, delivery issues, product quality and customer support. The business should prioritise payment accuracy, timely fulfilment, product safety and responsive customer service to improve customer satisfaction and retention."
+  ]
+}

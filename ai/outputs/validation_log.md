@@ -64,7 +64,9 @@
 
 ## Part 3: Format fixes
 
-None
+Ticket 5: none.
+
+Ticket 6: merged the three batch replies into one `complaints` array and added the three analysis keys. No wording changed.
 
 ## Part 4: Replies (Ticket 6)
 
@@ -72,36 +74,36 @@ Check each reply fits the complaint, promises nothing that was not stated, and t
 
 | ID | Expectation | Reply fits? | Promises nothing extra? | Verdict | Note |
 |---|---|---|---|---|---|
-| C001 | | | | | |
-| C002 | | | | | |
-| C003 | | | | | |
-| C004 | | | | | |
-| C005 | | | | | |
-| C006 | | | | | |
-| C007 | | | | | |
-| C008 | | | | | |
-| C009 | | | | | |
-| C010 | | | | | |
-| C011 | | | | | |
-| C012 | | | | | |
-| C013 | | | | | |
-| C014 | | | | | |
-| C015 | | | | | |
-| C016 | | | | | |
-| C017 | | | | | |
-| C018 | | | | | |
-| C019 | | | | | |
-| C020 | | | | | |
-| C021 | | | | | |
-| C022 | | | | | |
-| C023 | | | | | |
-| C024 | | | | | |
+| C001 | refund | Yes | Yes | Verified | Wants the extra payment back. Reply only says it will review the request. No amount or date promised. |
+| C002 | other | Yes | Yes | Verified | Wants an update on a late parcel. "Other" is fine. Reply promises only to investigate. |
+| C003 | replacement | Yes | No | Corrected | Customer never asks for a replacement, only says it feels unsafe. Expectation should be fix/other (investigate). Remove "review a suitable replacement". The "stop using it" warning is good, keep it. |
+| C004 | apology | Yes | Yes | Corrected | Customer says "I just want someone to answer my question". Expectation should be other (a reply), not apology. Reply is fine. |
+| C005 | fix | Yes | Yes | Verified | Wants access back to change the address. Reply matches. |
+| C006 | other | Yes | Yes | Verified | Wants an explanation of 3500 vs 3900. Both amounts come from the complaint. |
+| C007 | refund | Yes | Yes | Verified | Wants money back. Reply says it will review the refund request, no promise. |
+| C008 | replacement | Yes | No | Corrected | Customer states no request, only that quality is poor. Expectation should be other. Reply promises to "arrange a suitable replacement", which was never asked. |
+| C009 | fix | Yes | No | Corrected | Only asks for better training, nothing to fix. Expectation should be other (improved service). "We will work on improving staff training" is a commitment. Soften to passing the feedback on. |
+| C010 | fix | No | Yes | Corrected | Customer wants to change their email and asks for a guide. Expectation should be other. Reply only mentions a future guide and does not help change the email now. Add how to do it. |
+| C011 | refund | Yes | Yes | Verified | Wants the refund today. Reply gives no date or payment promise. "As a priority" is soft, acceptable. |
+| C012 | fix | Yes | Yes | Verified | Wants the delivery sorted and support to answer. "Fix" is acceptable (investigate). Reply matches. |
+| C013 | replacement | Yes | Yes | Verified | Customer asks for a replacement today. Reply only says it will look into it, no date. Stop-using warning is good. |
+| C014 | apology | Yes | Yes | Corrected | Angry about rudeness but never asks for an apology. Expectation should be other (complaint taken seriously). Reply fits and mentions the missing item. |
+| C015 | other | Yes | Yes | Corrected | Wants an invoice with the company name. Expectation should be fix. Reply is vague but promises nothing. |
+| C016 | other | Yes | Yes | Verified | Only wants a delivery update message. Reply fits. |
+| C017 | replacement | Yes | No | Corrected | Customer wants a replacement or a refund, so replacement alone is half of it. Reply adds "according to our return policy", which the customer never mentioned. Remove it. |
+| C018 | other | Yes | Yes | Verified | Suggestion for more evening agents. Reply says "consider", no promise. |
+| C019 | fix | Yes | Yes | Verified | Reset emails not arriving. Reply promises to investigate and help restore access. |
+| C020 | fix | Yes | Yes | Verified | Wants the transaction checked. Reply says it will verify. No new amounts. |
+| C021 | other | Yes | Yes | Verified | Baby milk nine days late, bought elsewhere. No refund asked, so "other" fits. Reply promises only to investigate. |
+| C022 | apology | Yes | Yes | Corrected | Wants a clear answer about the return. Expectation should be other (clear answer). Reply fits. |
+| C023 | fix | Yes | Yes | Verified | Wants the name corrected. "Can help you get it corrected" matches the request. |
+| C024 | other | Yes | No | Corrected | Packaging feedback only, so "other" fits. Reply calls the box "damaged" but the customer said slightly dented, and it promises to share comments with a "packaging team", which the complaint never mentions. Small, but it adds detail that was not stated. |
 
 ### Risky-phrase warnings reviewed
 
 | ID | Phrase | Decision | Note |
 |---|---|---|---|
-| | | | |
+| none | none | none | Python found no risky-phrase warnings. |
 
 ## Part 5: JSON analysis content (Ticket 6)
 
@@ -109,4 +111,25 @@ For each recurring concern, check that at least two of its IDs really mention it
 
 | Item | Type | Do at least 2 complaints really say it? | Verdict | Note |
 |---|---|---|---|---|
-| | | | | |
+| Payment and refund issues | Recurring concern | Yes (4 of 4) | Verified | C001, C006, C011, C020. |
+| Delivery delays and missing orders | Recurring concern | Yes (5 of 5) | Verified | C016 is only one day late, so mild. |
+| Product quality and defects | Recurring concern | Yes (4 of 4) | Verified | C003, C008, C013, C017. |
+| Poor customer support | Recurring concern | Yes (4 of 6 clear) | Verified | C004, C012, C014, C022 are clear. C009 and C018 are mild. |
+| Account and login difficulties | Recurring concern | Yes (3 of 4) | Verified | C005, C010, C019. C023 is only a spelling fix. |
+| Payment management | Improvement area | Yes: C001, C006, C020 | Verified | Duplicate charge, price mismatch, paid but shown unpaid. |
+| Refund processing | Improvement area | No: C011 | Corrected | Only C011 complains about refund handling. Weak as a separate area. |
+| Delivery operations | Improvement area | Yes: C002, C007, C012, C016, C021 | Verified | Tracking, false delivery, courier, updates, delay. |
+| Product quality control | Improvement area | Yes: C003, C008, C013, C017 | Verified | Electrical safety and broken or stained goods. |
+| Customer support | Improvement area | Yes: C004, C009, C012, C014, C018, C022 | Verified | Response time, training, behaviour, transfers. |
+| Account management | Improvement area | Yes: C005, C010, C019, C023 | Verified | Login recovery and account updates. |
+| Website experience | Improvement area | Yes: C008, C010, C015, C017 | Verified | Photo accuracy, self-service guide, invoice options. |
+| Packaging | Improvement area | No: C024 | Corrected | Only C024. Keep as a minor note, not a main area. |
+| Rec 1: Payment verification | Recommendation | Yes: C001, C006, C020 | Verified | Same three complaints as payment management. |
+| Rec 2: Refund service targets | Recommendation | No: C011 | Corrected | Rests on C011 only. |
+| Rec 3: Delivery tracking and notifications | Recommendation | Yes: C002, C007, C016 | Verified | Stuck tracking, false delivered, wants update message. |
+| Rec 4: Product safety checks | Recommendation | Yes: C003, C013 | Verified | Sparking kettle, melted charger plug. |
+| Rec 5: Train support staff | Recommendation | Yes: C009, C014 | Verified | Asks for training, rude agent. |
+| Rec 6: Unified support ticket system | Recommendation | No: C022 | Corrected | Rests on C022 only. One example is thin. |
+| Rec 7: Self-service features | Recommendation | Yes: C010, C015, C019 | Verified | Email-change guide, company invoice, reset emails. |
+| Rec 8: Monitor complaints monthly | Recommendation | No: none | Corrected | Internal step, no complaint raises it. General advice only. |
+| Rec 9: Overall conclusion | Recommendation | No: not a recommendation | Corrected | It is a summary of the other findings, not an action. Left in the JSON as given. Not used in the action plan. |
