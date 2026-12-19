@@ -26,3 +26,19 @@ Below are 24 customer complaints. Use only this text and do not invent facts. Gi
 | Chat | Date | Notes (for example: split into batches because of the free plan limit) |
 |---|---|---|
 | new chat | | |
+
+## Prompt C (replies), a new chat per batch, using the same `batchN_input.txt` files as Ticket 5.
+
+> For each complaint below return JSON only, in a code block: an array of objects with the keys customer_id, expectation (exactly one of: refund, replacement, apology, fix, other) and suggested_response (a polite reply of 2 to 3 sentences). Do not promise refund amounts, dates or anything not stated in the complaint. One object per complaint and nothing else.
+
+> [paste the batch]
+
+## Prompt D (convert the analysis), in the chat where you got the analysis, or a new chat with `analysis_raw.txt` pasted in.
+
+> Convert the analysis below into JSON only, in a code block, with these keys: recurring_concerns (a list of objects with concern and customer_ids), improvement_areas (a list of strings) and recommendations (a list of strings). Do not add or change any content.
+
+> [paste analysis_raw.txt]
+
+| Date | Notes |
+|---|---|
+| 2026-12-17 | Added Prompt C and D for structured AI JSON response suggestions |

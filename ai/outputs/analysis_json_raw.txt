@@ -1,0 +1,22 @@
+```json
+{
+  "recurring_concerns": [
+    {
+      "concern": "Late delivery",
+      "customer_ids": ["C001", "C004", "C007"]
+    },
+    {
+      "concern": "Defective product",
+      "customer_ids": ["C002", "C005"]
+    }
+  ],
+  "improvement_areas": [
+    "Improve shipping tracking communication",
+    "Enhance quality control before shipping"
+  ],
+  "recommendations": [
+    "Offer real‑time shipping updates",
+    "Introduce a pre‑shipping inspection checklist"
+  ]
+}
+```

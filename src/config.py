@@ -55,6 +55,25 @@ CATEGORY_KEYWORDS = {
     ],
 }
 
+# Allowed expectation values for AI JSON validation.
+ALLOWED_EXPECTATIONS = [
+    "refund",
+    "replacement",
+    "apology",
+    "fix",
+    "other",
+]
+
+# Risky phrases that trigger warnings in suggested responses.
+RISKY_PHRASES = [
+    "guarantee",
+    "within 24 hours",
+    "within 48 hours",
+    "will be refunded",
+    "full refund",
+    "compensation",
+]
+
 # If any of these appear, the Python priority is High.
 HIGH_WORDS = [
     "urgent", "immediately", "fraud", "charged twice", "still waiting",

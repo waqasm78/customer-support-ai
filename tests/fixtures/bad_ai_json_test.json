@@ -1,0 +1,137 @@
+{
+  "complaints": [
+    {
+      "customer_id": "C001",
+      "expectation": "refund",
+      "suggested_response": "We understand your concern about the late delivery. We are looking into it and will get back to you soon."
+    },
+    {
+      "customer_id": "C002",
+      "expectation": "replacement",
+      "suggested_response": "We are sorry to hear about the defective product. We can arrange a replacement for you at no extra cost."
+    },
+    {
+      "customer_id": "C003",
+      "expectation": "apology",
+      "suggested_response": "We apologize for the inconvenience caused by the shipping delay. Your satisfaction is important to us."
+    },
+    {
+      "customer_id": "C004",
+      "expectation": "fix",
+      "suggested_response": "Thank you for reporting the issue. Our team will work on a fix and keep you updated."
+    },
+    {
+      "customer_id": "C005",
+      "expectation": "other",
+      "suggested_response": "We value your feedback and are reviewing your request."
+    },
+    {
+      "customer_id": "C006",
+      "expectation": "refund",
+      "suggested_response": "We are processing your refund request and expect it to be completed within 5‑7 business days."
+    },
+    {
+      "customer_id": "C007",
+      "expectation": "replacement",
+      "suggested_response": "We are sorry for the wrong item delivered. We will send the correct one right away."
+    },
+    {
+      "customer_id": "C008",
+      "expectation": "apology",
+      "suggested_response": "Please accept our apologies for the delayed response. We are here to help."
+    },
+    {
+      "customer_id": "C009",
+      "expectation": "fix",
+      "suggested_response": "We are looking into the issue you described and will resolve it shortly."
+    },
+    {
+      "customer_id": "C010",
+      "expectation": "refund",
+      "suggested_response": "Your refund is being processed and you will receive confirmation via email."
+    },
+    {
+      "customer_id": "C011",
+      "expectation": "replacement",
+      "suggested_response": "We will ship the correct replacement at our expense and provide a prepaid label."
+    },
+    {
+      "customer_id": "C012",
+      "expectation": "apology",
+      "suggested_response": "We sincerely apologize for the oversight and appreciate your patience."
+    },
+    {
+      "customer_id": "C013",
+      "expectation": "fix",
+      "suggested_response": "Our technical team is working on a solution and will update you within 48 hours."
+    },
+    {
+      "customer_id": "C014",
+      "expectation": "other",
+      "suggested_response": "Thank you for contacting us; we will address your concern promptly."
+    },
+    {
+      "customer_id": "C015",
+      "expectation": "refund",
+      "suggested_response": "We have initiated the refund; it should appear in your account within 10 business days."
+    },
+    {
+      "customer_id": "C016",
+      "expectation": "replacement",
+      "suggested_response": "A replacement will be sent out today with expedited shipping."
+    },
+    {
+      "customer_id": "C017",
+      "expectation": "apology",
+      "suggested_response": "We apologize for the misunderstanding and are resolving the matter."
+    },
+    {
+      "customer_id": "C018",
+      "expectation": "fix",
+      "suggested_response": "We are scheduling a repair visit at your convenience."
+    },
+    {
+      "customer_id": "C019",
+      "expectation": "other",
+      "suggested_response": "Your request has been noted and will be handled by our support team."
+    },
+    {
+      "customer_id": "C020",
+      "expectation": "refund",
+      "suggested_response": "Your refund is being processed; expect to see the funds within a week."
+    },
+    {
+      "customer_id": "C021",
+      "expectation": "replacement",
+      "suggested_response": "We are sending a replacement item immediately; you will receive tracking info soon."
+    },
+    {
+      "customer_id": "C022",
+      "expectation": "apology",
+      "suggested_response": "We apologize for the delay and are taking steps to prevent recurrence."
+    },
+    {
+      "customer_id": "C023",
+      "expectation": "money",
+      "suggested_response": ""
+    }
+  ],
+  "recurring_concerns": [
+    {
+      "concern": "Late delivery",
+      "customer_ids": ["C001"]
+    },
+    {
+      "concern": "Defective product",
+      "customer_ids": ["C002", "C005"]
+    }
+  ],
+  "improvement_areas": [
+    "Enhance packaging quality control",
+    "Provide clearer shipping timelines"
+  ],
+  "recommendations": [
+    "Implement a pre‑shipment quality checklist",
+    "Introduce real‑time order tracking for customers"
+  ]
+}
